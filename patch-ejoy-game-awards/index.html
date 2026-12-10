@@ -383,7 +383,7 @@ section{position:absolute;inset:0;display:none}
       <div class="grp g5">
         <div class="gr"><button id="gbuchi" title="B">BUCHI</button><button id="gdemo" title="D = voti finti di prova">DEMO</button></div>
         <div class="gr"><button id="gfs" title="F">SCHERMO</button><button id="ghelp" title="H">COMANDI</button></div>
-        <div class="gr"><button id="grot" title="R = le categorie ruotano da sole in colonna">ROTAZ.</button><button id="gpop" title="P = porta questo menu in una finestra a parte">FINESTRA</button></div>
+        <div class="gr"><button id="grot" title="R = le categorie ruotano da sole in colonna">ROTAZ.</button><button id="gtm" title="Maiusc+T = 30 secondi in meno a categoria">T −</button><button id="gtv" disabled>3:00</button><button id="gtp" title="T = 30 secondi in più a categoria">T +</button><button id="gpop" title="P = porta questo menu in una finestra a parte">FINESTRA</button></div>
         <div class="gr"><button id="gcolm" title="Rimpicciolisce la colonna (−)">COL. −</button><button id="gcolp" title="Ingrandisce la colonna (+)">COL. +</button></div>
       </div>
     </div>
@@ -394,11 +394,12 @@ section{position:absolute;inset:0;display:none}
     <div class="box">
       <h3>COMANDI REGIA</h3>
       <table>
-        <tr><td>→ / INVIO</td><td>categoria successiva (riparte il conto dei 5 minuti)</td></tr>
+        <tr><td>→ / INVIO</td><td>categoria successiva (riparte il conto alla rovescia)</td></tr>
         <tr><td>←</td><td>categoria precedente</td></tr>
         <tr><td>SPAZIO</td><td>chiude il voto su tutte le categorie insieme (di nuovo = lo riapre)</td></tr>
         <tr><td>1 - 6</td><td>a voto chiuso: segna il vincitore vero (1 = A, 2 = B...); lo stesso tasto lo toglie</td></tr>
-        <tr><td>R</td><td>rotazione automatica delle categorie in colonna, 5 minuti l'una (accesa / spenta)</td></tr>
+        <tr><td>R</td><td>rotazione automatica delle categorie in colonna, 3 minuti l'una (accesa / spenta)</td></tr>
+        <tr><td>T / MAIUSC+T</td><td>timer della rotazione: 30 secondi in più / in meno a categoria</td></tr>
         <tr><td>P</td><td>porta il menu di regia in una finestra a parte (di nuovo = lo rimette nella pagina)</td></tr>
         <tr><td>CLIC SUL NOME</td><td>a voto chiuso: segna come vincitore il candidato cliccato, in colonna o nel tabellone</td></tr>
         <tr><td>V</td><td>vista: voto · tabellone · classifica per chat · classifica generale</td></tr>
@@ -1116,7 +1117,10 @@ let tAvviso = 0;
 function avviso(t) { const a = $('#avviso'); a.textContent = t; a.classList.add('on'); clearTimeout(tAvviso); tAvviso = setTimeout(() => a.classList.remove('on'), 3200); }
 
 /* ------------------------------------------------------------------ comandi della regia */
-const MINUTI = Math.max(.1, parseFloat(QS.get('minuti')) || 5); let tCambio = Date.now();   // ogni categoria resta in colonna 5 minuti, poi tocca alla successiva
+const MINUTI = Math.max(.1, parseFloat(QS.get('minuti')) || 3); let tCambio = Date.now();   // ogni categoria resta in colonna 3 minuti, poi tocca alla successiva
+const minuti = () => S.min || MINUTI;
+const mmss = m => `${Math.floor(m)}:${due(Math.round((m % 1) * 60))}`;
+function tempo(d) { S.min = Math.min(15, Math.max(.5, Math.round((minuti() + d * .5) * 2) / 2)); salva(); regia(); avviso(`TIMER: ${mmss(S.min)} A CATEGORIA`); }
 function vai(k) {
   if (S.fase === 'intro' && !S.t0) { S.aperto = true; S.t0 = Date.now(); }     // il voto si apre su tutte quando parte il gioco
   S.fase = 'gioco'; S.i = lim(k, 0, N - 1); tCambio = Date.now(); salva(); render();
@@ -1137,12 +1141,12 @@ function vincitore(n) {                                // il vincitore vero si s
   v.win = v.win === n ? null : n;
   salva(); render();
 }
-function rotazione() { S.rot = !S.rot; tCambio = Date.now(); salva(); regia(); avviso(S.rot ? `ROTAZIONE ACCESA: ${MINUTI} MINUTI A CATEGORIA` : 'ROTAZIONE SPENTA'); }
+function rotazione() { S.rot = !S.rot; tCambio = Date.now(); salva(); regia(); avviso(S.rot ? `ROTAZIONE ACCESA: ${mmss(minuti())} A CATEGORIA` : 'ROTAZIONE SPENTA'); }
 setInterval(() => {
   if (S.fase !== 'gioco') return;
   let txt = `${due(S.i + 1)} / ${N}`;
   if (S.rot && S.aperto) {
-    const resta = MINUTI * 60 - (Date.now() - tCambio) / 1000;
+    const resta = minuti() * 60 - (Date.now() - tCambio) / 1000;
     if (resta <= 0) { let k = S.i; for (let q = 0; q < N; q++) { k = (k + 1) % N; if (!S.c[k].win) break; } vai(k); return; }
     txt = `prossima tra ${Math.floor(resta / 60)}:${due(Math.floor(resta % 60))}`;
   }
@@ -1194,6 +1198,7 @@ function regia() {
   $('#gnext').textContent = S.fase === 'intro' ? 'INIZIA ▶' : 'AVANTI ▶';
   $('#gback').disabled = S.fase === 'intro';
   $('#grot').classList.toggle('acceso', !!S.rot);
+  $('#gtv').textContent = mmss(minuti());
   $('#gpop').textContent = RG.ownerDocument !== document ? 'RIMETTI' : 'FINESTRA';
   const w = RG.parentNode; if (w && RG.ownerDocument !== document) w.dataset.fase = S.fase;
   $('#gsalta').value = g ? S.i : '';
@@ -1229,7 +1234,7 @@ $('#gbuchi').onclick = buchi; $('#gdemo').onclick = () => { demo = !demo; regia(
 function riduci() { const m = $('#regia').classList.toggle('mini'); $('#gmin').textContent = m ? '+' : '–'; try { localStorage.setItem(KEY + '_mini', m ? '1' : ''); } catch (e) {} }
 try { if (localStorage.getItem(KEY + '_mini') === '1') riduci(); } catch (e) {}
 $('#gmin').onclick = riduci;
-$('#grot').onclick = rotazione; $('#gpop').onclick = finestra;
+$('#grot').onclick = rotazione; $('#gtm').onclick = () => tempo(-1); $('#gtp').onclick = () => tempo(1); $('#gpop').onclick = finestra;
 $('#gfs').onclick = schermoIntero; $('#ghelp').onclick = () => aiuto();
 $('#bchiudi').onclick = () => aiuto(false);
 $('#bazzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { const tieni = { vista: S.vista, layout: S.layout, buchi: S.buchi }; S = Object.assign(nuovo(), tieni); disegnata = -1; salva(); aiuto(false); render(); });
@@ -1277,6 +1282,7 @@ const tasti = e => {
   else if (k === '-' || cod === 'NumpadSubtract') zoomCol(-1);
   else if (k === 'b') buchi();
   else if (k === 'r') rotazione();
+  else if (k === 't') tempo(e.shiftKey ? -1 : 1);
   else if (k === 'p') finestra();
   else if (k === 'm') { riduci(); stage.classList.add('mouse'); nascondi(); }
   else if (k === 'f') schermoIntero();

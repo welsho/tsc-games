@@ -36,7 +36,7 @@
 <ol>
 <li><b>Pronostico.</b> A inizio serata ogni streamer (o un mod) apre un Pronostico Twitch nel proprio canale: "Chi vince la sfida? Team Patch / Team E-Joy". Il gioco non lo apre da solo.</li>
 <li><b>Voto.</b> Da quando parte il gioco il voto è aperto su tutte le 31 categorie insieme. Si vota scrivendo in chat il numero della categoria e la lettera del candidato: <code>7B</code> = categoria 7, candidato B (vanno bene anche <code>7 b</code> e <code>!7b</code>). Un voto a testa per categoria, si può cambiare finché il voto è aperto.</li>
-<li><b>Rotazione.</b> In colonna le categorie girano da sole, 5 minuti l'una, con il loro numero e le lettere dei candidati. Si può votare anche una categoria che in quel momento non è a schermo.</li>
+<li><b>Rotazione.</b> In colonna le categorie girano da sole, 3 minuti l'una, con il loro numero e le lettere dei candidati. Si può votare anche una categoria che in quel momento non è a schermo.</li>
 <li><b>Chiusura.</b> La regia chiude il voto su tutte le categorie in una volta sola.</li>
 <li><b>Vincitori e punti.</b> A voto chiuso la regia segna il vincitore vero di ogni categoria: da lì partono i punti.</li>
 <li><b>Fine.</b> Lo streamer chiude il Pronostico con la squadra davanti nel tabellone: Twitch divide i punti canale tra chi ha puntato su quella squadra.</li>
@@ -68,12 +68,13 @@
 <h2>Tasti</h2>
 <table>
 <tr><th>Tasto</th><th>Cosa fa</th></tr>
-<tr><td><code>→</code> / <code>INVIO</code></td><td>categoria successiva (riparte il conto dei 5 minuti)</td></tr>
+<tr><td><code>→</code> / <code>INVIO</code></td><td>categoria successiva (riparte il conto alla rovescia)</td></tr>
 <tr><td><code>←</code></td><td>categoria precedente</td></tr>
 <tr><td><code>SPAZIO</code></td><td>chiude il voto su tutte le categorie (di nuovo = lo riapre)</td></tr>
 <tr><td><code>1</code>-<code>6</code></td><td>a voto chiuso: vincitore vero (lo stesso tasto lo toglie)</td></tr>
 <tr><td>clic sul nome</td><td>a voto chiuso: vincitore vero (un altro clic lo toglie)</td></tr>
 <tr><td><code>R</code></td><td>rotazione automatica accesa / spenta</td></tr>
+<tr><td><code>T</code> / <code>MAIUSC+T</code></td><td>timer della rotazione: 30 secondi in più / in meno</td></tr>
 <tr><td><code>P</code></td><td>menu di regia in una finestra a parte (di nuovo = lo rimette nella pagina)</td></tr>
 <tr><td><code>V</code></td><td>vista: voto, tabellone, classifica per chat, classifica generale</td></tr>
 <tr><td><code>L</code></td><td>schermo di voto: cornice, solo colonna, sopra il feed</td></tr>
@@ -100,7 +101,7 @@
 <ul>
 <li><b>Una sola regia.</b> Lo stato è salvato nel browser che tiene aperta la pagina. Due PC non sono sincronizzati.</li>
 <li><b>Ricarica senza paura.</b> Voti, punti e posizione restano salvati; la chat si ricollega da sola. I voti scritti mentre la pagina è chiusa si perdono.</li>
-<li><b>Durata della rotazione.</b> 5 minuti a categoria; si cambia aggiungendo <code>?minuti=3</code> all'indirizzo. A voto chiuso la rotazione si ferma.</li>
+<li><b>Durata della rotazione.</b> 3 minuti a categoria. Dal menu di regia <code>T −</code> e <code>T +</code> (tasti <code>MAIUSC+T</code> e <code>T</code>) tolgono o aggiungono 30 secondi, da 0:30 a 15:00; vale subito anche per la categoria a schermo e resta salvato. A voto chiuso la rotazione si ferma.</li>
 <li><b>Pallini delle chat.</b> Verde = collegata, giallo = in collegamento, grigio = nessun canale. I canali si cambiano dalla finestra comandi (<code>H</code>).</li>
 <li><b>Azzerare.</b> Dalla finestra comandi: "AZZERA QUESTA CATEGORIA" o "AZZERA TUTTO" (due clic).</li>
 <li><b>Voti che possono mancare.</b> Se la chat si scollega, i voti scritti durante la riconnessione (fino a 15 secondi) si perdono. Un messaggio trattenuto da AutoMod conta solo dopo l'approvazione di un mod.</li>
