@@ -125,12 +125,12 @@ section{position:absolute;inset:0;display:none}
 .riga .barra i{display:block;height:100%;width:0;transition:width .45s}
 .riga .barra .bp{background:var(--ar)}
 .riga .barra .be{background:var(--blu);box-shadow:inset 0 0 0 2px #fff}
-.riga .hh{position:absolute;left:80px;bottom:32px;display:flex;gap:5px}
-.hh b{display:block;height:24px;padding:0 8px}
+.riga .hh{position:absolute;left:80px;bottom:32px;display:flex;gap:4px;transform-origin:0 50%;white-space:nowrap}
+.hh b{display:block;height:24px;padding:0 6px}
 .hh b.p{font:400 15px/24px "Outer";background:var(--ar);color:#000}
 .hh b.e{font:400 9px/26px "PressStart";background:var(--blu);color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .riga .dice{position:absolute;right:128px;bottom:32px;display:flex;gap:5px}
-.dice b{display:none;height:24px;padding:0 8px}
+.dice b{display:none;height:24px;padding:0 6px;white-space:nowrap}
 .dice .dp{font:400 13px/24px "Outer";color:var(--ar);box-shadow:inset 0 0 0 2px var(--ar)}
 .dice .de{font:400 8px/26px "PressStart";color:#9cc2ff;box-shadow:inset 0 0 0 2px var(--blu)}
 .riga.sp .dice .dp,.riga.se .dice .de{display:block}
@@ -189,7 +189,9 @@ section{position:absolute;inset:0;display:none}
 .tr .lato.e > b{font:400 22px "PressStart";color:#fff}
 .tr .hh b{height:38px;padding:0 12px}
 .tr .hh b.p{font:400 24px/38px "Outer"} .tr .hh b.e{font:400 13px/40px "PressStart"}
-.tr .hh{display:flex;gap:6px}
+.tr .hh{display:flex;gap:6px;flex:none;white-space:nowrap}
+.tr .lato.p .hh{transform-origin:100% 50%} .tr .lato.e .hh{transform-origin:0 50%}
+.tr .lato > b{flex:none}
 .tr.vince .targa{box-shadow:0 0 0 6px #fff} .tr.vince .targa em{background:var(--verde)}
 #tab[data-st=fatto] .tr:not(.vince){opacity:.5}
 .tr.sp .lato.p i{box-shadow:inset 0 0 0 4px #000,0 0 0 4px #fff}
@@ -247,6 +249,8 @@ section{position:absolute;inset:0;display:none}
 #regia button,#aiuto button{height:40px;min-width:34px;border:3px solid #000;background:var(--ghiaccio);color:#000;font-size:10px;line-height:1;padding:3px 4px 0;white-space:nowrap}
 #regia button:active,#aiuto button:active{transform:translate(2px,2px)}
 #regia button:disabled{opacity:.35;cursor:default}
+#regia #gdemox{background:#e0102a;color:#fff;border-color:#fff}
+#regia #gdemox[hidden]{display:none}
 #regia #gback{flex:none;width:50px}
 #regia .largo,#aiuto .largo{background:var(--blu);color:#fff}
 #regia .acceso{background:var(--verde);color:#000}
@@ -382,7 +386,7 @@ section{position:absolute;inset:0;display:none}
         <div class="gr" id="glayout"><button data-l="cornice">CORNICE</button><button data-l="colonna">COLONNA</button><button data-l="sopra">SOPRA</button></div>
       </div>
       <div class="grp g5">
-        <div class="gr"><button id="gbuchi" title="B">BUCHI</button><button id="gdemo" title="D = voti finti di prova">DEMO</button></div>
+        <div class="gr"><button id="gbuchi" title="B">BUCHI</button><button id="gdemo" title="D = voti finti di prova">DEMO</button><button id="gdemox" title="Cancella per sempre tutti i voti finti della demo" hidden>TOGLI DEMO</button></div>
         <div class="gr"><button id="gfs" title="F">SCHERMO</button><button id="ghelp" title="H">COMANDI</button></div>
         <div class="gr"><button id="grot" title="R = le categorie ruotano da sole in colonna">ROTAZ.</button><button id="gtm" title="Maiusc+T = 30 secondi in meno a categoria">T −</button><button id="gtv" disabled>3:00</button><button id="gtp" title="T = 30 secondi in più a categoria">T +</button><button id="gpop" title="P = porta questo menu in una finestra a parte">FINESTRA</button></div>
         <div class="gr"><button id="gcolm" title="Rimpicciolisce la colonna (−)">COL. −</button><button id="gcolp" title="Ingrandisce la colonna (+)">COL. +</button></div>
@@ -1008,6 +1012,8 @@ function aggiorna() {
     r.querySelector('.sub').style.display = stretta && (tag || sp || se) ? 'none' : '';
     r.classList.toggle('sp', sp); r.classList.toggle('se', se);
     r.classList.toggle('vince', v.win === j + 1);
+    const dd = r.querySelector('.dice'), wd = dd.offsetWidth, wh = hh.offsetWidth, lib = r.clientWidth - 80 - 128 - wd - (wd ? 8 : 0);   // i nomi degli host si stringono se non c'è posto accanto a "dice"
+    hh.style.transform = r.clientWidth && wh > lib ? `scaleX(${Math.max(.5, lib / wh)})` : '';
   });
   $$('#tlista .tr').forEach((r, j) => {
     SQ.forEach(t => {
@@ -1015,6 +1021,9 @@ function aggiorna() {
       l.querySelector('i').style.width = q * 3.3 + 'px'; l.querySelector('b').textContent = q + '%';
       const tag = HOST.filter(h => h.t === t && v.h[h.id] === j + 1).map(h => `<b class="${h.t}">${h.nome}</b>`).join(''), hh = l.querySelector('.hh');
       if (hh.dataset.k !== tag) { hh.innerHTML = tag; hh.dataset.k = tag; }
+      const lib = l.clientWidth - 330 - l.querySelector('b').offsetWidth - 24, wh = hh.offsetWidth;   // posto che resta ai nomi degli host anche con la barra al 100%
+      hh.style.transform = l.clientWidth && wh > lib ? `scaleX(${Math.max(.4, lib / wh)})` : '';
+      hh.style.marginLeft = hh.style.marginRight = ''; if (l.clientWidth && wh > lib) hh.style[t === 'p' ? 'marginLeft' : 'marginRight'] = (lib - wh) + 'px';
     });
     r.querySelector('.targa b').textContent = pc(e.T[j], e.tt) + '%';
     r.classList.toggle('sp', visti && e.pick.p === j + 1); r.classList.toggle('se', visti && e.pick.e === j + 1);
@@ -1244,6 +1253,8 @@ const eDemo = id => id.startsWith('demo:');
 function contaDemo() { let n = 0; S.c.forEach(v => { for (const id in v.u) if (eDemo(id)) n++; }); return n; }
 function togliDemo() { let n = 0; S.c.forEach(v => { for (const id in v.u) if (eDemo(id)) { delete v.u[id]; n++; } }); for (const id in S.ut) if (eDemo(id)) delete S.ut[id]; demo = false; disegnata = -1; salva(); aiuto(false); render(); regia(); avviso(`TOLTI ${n} VOTI DEMO · DEMO SPENTA`); }
 $('#btoglidemo').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', togliDemo);
+$('#gdemox').onclick = e => dueTempi(e.currentTarget, 'SICURO?', togliDemo);
+setInterval(() => { const b = $('#gdemox'), n = contaDemo(); b.hidden = !n; if (b.dataset.sicuro !== '1') b.textContent = `TOGLI DEMO (${n})`; }, 800);
 $('#bazzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { const tieni = { vista: S.vista, layout: S.layout, buchi: S.buchi }; S = Object.assign(nuovo(), tieni); disegnata = -1; salva(); aiuto(false); render(); });
 $('#bazzcat').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { S.c[S.i] = vuota(); disegnata = -1; salva(); aiuto(false); render(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
