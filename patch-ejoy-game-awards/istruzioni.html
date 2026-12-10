@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PATCH × E-JOY · Istruzioni</title>
+<style>
+  html,body{margin:0;background:#0e0e10;color:#e9e9ee;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.5}
+  main{max-width:860px;margin:0 auto;padding:6vh 24px 12vh}
+  h1{font-size:34px;line-height:1.15;margin:0 0 18px;color:#fff}
+  h2{font-size:24px;margin:44px 0 12px;color:#f07e18;border-bottom:3px solid #0064ff;padding-bottom:6px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 14px;padding-left:26px} li{margin:0 0 6px}
+  li.casella{list-style:none;margin-left:-26px} li.casella::before{content:"☐ ";color:#f07e18}
+  code{background:#26262b;padding:1px 6px;border-radius:4px;font-size:.92em;color:#fff}
+  a{color:#6aa5ff}
+  table{border-collapse:collapse;width:100%;margin:0 0 14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #33333a;vertical-align:top}
+  th{color:#b1cace;font-size:.85em;text-transform:uppercase}
+  td:first-child{white-space:nowrap}
+  .torna{display:inline-block;margin-bottom:26px}
+</style>
+</head>
+<body>
+<main>
+<a class="torna" href="./">← Apri il gioco</a>
+<h1>PATCH × E-JOY · The Game Awards 2026 · La sfida delle chat</h1>
+<p>Le chat di <code>patch_channel</code> e <code>marcomarzoccatwitch</code> votano il vincitore di ogni categoria e si sfidano a punti.</p>
+<ul>
+<li><b>Online:</b> <a href="https://welsho.github.io/tsc-games/patch-ejoy-game-awards/">https://welsho.github.io/tsc-games/patch-ejoy-game-awards/</a></li>
+<li><b>In locale:</b> doppio clic su <code>AVVIA GIOCHI.bat</code>, poi apri <code>http://localhost:8123/patch-ejoy-game-awards/index.html</code></li>
+<li><b>Prova senza chat vere:</b> aggiungi <code>?demo=1</code> all'indirizzo (oppure tasto D)</li>
+</ul>
+<h2>Come si gioca</h2>
+<ol>
+<li><b>Pronostico.</b> A inizio serata ogni streamer (o un mod) apre un Pronostico Twitch nel proprio canale: "Chi vince la sfida? Team Patch / Team E-Joy". Il gioco non lo apre da solo.</li>
+<li><b>Voto.</b> A ogni categoria gli spettatori scrivono in chat solo il numero del candidato (<code>3</code>, va bene anche <code>!3</code>). Un voto a testa, si può cambiare finché il voto è aperto.</li>
+<li><b>Punto.</b> Quando arriva il vincitore ufficiale, prende 1 punto la chat il cui candidato più votato ha vinto. Se indovinano tutte e due, 1 punto a testa.</li>
+<li><b>Fine.</b> Lo streamer chiude il Pronostico con la squadra davanti nel tabellone: Twitch divide i punti canale tra chi ha puntato su quella squadra.</li>
+</ol>
+<p>Altre regole:</p>
+<ul>
+<li>Ognuno gioca per la chat in cui ha votato la prima volta.</li>
+<li>Il pronostico di ogni host vale un voto nella sua chat (Ale ed Ema per Patch, Dagne e Marco per E-Joy).</li>
+<li>Classifica spettatori: 1 punto a pronostico giusto. A pari punti passa chi ha indovinato il Gioco dell'anno, poi il più veloce.</li>
+<li>Classifica host: a parte, tutti e quattro insieme.</li>
+<li>Classifica generale: i primi venti spettatori delle due chat insieme, colorati per squadra.</li>
+<li>Con la chat condivisa di Twitch ogni voto conta una volta sola, nel canale dove è stato scritto.</li>
+</ul>
+<h2>Come vengono assegnati i punti</h2>
+<p>Il gioco non sa da solo chi ha vinto: lo decide la regia segnando il vincitore annunciato. Da quel momento, per quella categoria:</p>
+<ul>
+<li><b>Squadra:</b> 1 punto alla chat il cui candidato più votato (spettatori più i suoi host) è il vincitore.</li>
+<li><b>Spettatori:</b> 1 punto a chi ha come ultimo voto il vincitore.</li>
+<li><b>Host:</b> 1 punto a chi aveva pronosticato il vincitore.</li>
+<li>Se la regia toglie o cambia il vincitore, tutti i punti si ricalcolano.</li>
+</ul>
+<h2>Scaletta della regia, per ogni categoria</h2>
+<ol>
+<li><code>→</code> passa alla categoria (o scegli dal menu "SALTA A UNA CATEGORIA").</li>
+<li>Segna i pronostici dei quattro host dal menu regia.</li>
+<li><code>SPAZIO</code> apre il voto.</li>
+<li><code>SPAZIO</code> chiude il voto: compare "D'ACCORDO" o "SPACCATI".</li>
+<li>Quando il palco annuncia il vincitore, clicca il suo nome nella colonna (o nel tabellone) oppure premi il suo numero (<code>1</code>-<code>6</code>). Da quel clic il gioco assegna tutti i punti.</li>
+</ol>
+<h2>Tasti</h2>
+<table>
+<tr><th>Tasto</th><th>Cosa fa</th></tr>
+<tr><td><code>→</code> / <code>INVIO</code></td><td>categoria successiva</td></tr>
+<tr><td><code>←</code></td><td>categoria precedente</td></tr>
+<tr><td><code>SPAZIO</code></td><td>apre, chiude, riapre il voto</td></tr>
+<tr><td><code>1</code>-<code>6</code></td><td>vincitore ufficiale (lo stesso tasto lo toglie)</td></tr>
+<tr><td>clic sul nome</td><td>vincitore ufficiale (un altro clic lo toglie)</td></tr>
+<tr><td><code>V</code></td><td>vista: voto, tabellone, classifica per chat, classifica generale</td></tr>
+<tr><td><code>L</code></td><td>schermo di voto: cornice, solo colonna, sopra il feed</td></tr>
+<tr><td><code>+</code> / <code>−</code></td><td>in COLONNA e SOPRA: ingrandisce o rimpicciolisce la colonna</td></tr>
+<tr><td><code>B</code></td><td>buchi di feed e webcam: trasparenti, verdi, neri</td></tr>
+<tr><td><code>M</code></td><td>riduce o riapre il menu regia</td></tr>
+<tr><td><code>D</code></td><td>demo con voti finti</td></tr>
+<tr><td><code>F</code></td><td>schermo intero</td></tr>
+<tr><td><code>H</code></td><td>finestra comandi (canali, azzeramenti)</td></tr>
+</table>
+<p>Il menu regia compare muovendo il mouse e si trascina dalla maniglia. Nei layout COLONNA e SOPRA la colonna si trascina col mouse; doppio clic la riporta a destra.</p>
+<h2>In OBS</h2>
+<ul>
+<li>Sorgente browser 1920 × 1080 con l'indirizzo online: lo sfondo è trasparente.</li>
+<li>Layout CORNICE: feed 1280 × 720 in alto a sinistra, due webcam 640 × 360 sotto (Roma a sinistra, Marco a destra).</li>
+<li>La sorgente browser di OBS ha una memoria sua: i comandi vanno dati lì dentro (tasto destro, "Interagisci"). In alternativa cattura la finestra di un browser normale a schermo intero.</li>
+</ul>
+<h2>Da sapere</h2>
+<ul>
+<li><b>Una sola regia.</b> Lo stato è salvato nel browser che tiene aperta la pagina. Due PC non sono sincronizzati.</li>
+<li><b>Ricarica senza paura.</b> Voti, punti e posizione restano salvati; la chat si ricollega da sola. I voti scritti mentre la pagina è chiusa si perdono.</li>
+<li><b>Pallini delle chat.</b> Verde = collegata, giallo = in collegamento, grigio = nessun canale. I canali si cambiano dalla finestra comandi (<code>H</code>).</li>
+<li><b>Azzerare.</b> Dalla finestra comandi: "AZZERA QUESTA CATEGORIA" o "AZZERA TUTTO" (due clic).</li>
+<li><b>Clic sui nomi.</b> Un clic su un candidato lo segna vincitore anche a voto aperto (e lo chiude): attenzione ai clic per sbaglio. Un altro clic lo toglie.</li>
+<li><b>Voti che possono mancare.</b> Se la chat si scollega, i voti scritti durante la riconnessione (fino a 15 secondi) si perdono. Un messaggio trattenuto da AutoMod conta solo dopo l'approvazione di un mod.</li>
+<li><b>Punti canale.</b> Twitch non permette di regalare punti canale a uno spettatore: per questo il premio passa dal Pronostico.</li>
+</ul>
+<h2>Prima della diretta</h2>
+<ul>
+<li class="casella">Aprire la pagina e controllare i due pallini verdi.</li>
+<li class="casella">AZZERA TUTTO per partire puliti.</li>
+<li class="casella">Far scrivere un numero in ciascuna chat a voto aperto e vedere che arrivi nella barra giusta.</li>
+<li class="casella">Aprire il Pronostico Twitch su entrambi i canali.</li>
+</ul>
+<h2>Modificare e pubblicare</h2>
+<ul>
+<li>Categorie e candidati: <code>dati.js</code>. Aspetto: <code>stile.css</code>. Regole: <code>gioco.js</code>.</li>
+<li>Per pubblicare: doppio clic su <code>PUBBLICA ONLINE.bat</code> nella cartella <code>TSCgames</code>.</li>
+</ul>
+</main>
+</body>
+</html>
