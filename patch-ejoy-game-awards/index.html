@@ -105,7 +105,7 @@ section{position:absolute;inset:0;display:none}
 #codice{font:400 22px "PressStart";background:#fff;color:#000;padding:8px 10px 5px}
 #codice::before{content:"N° "}
 #stage.fuori{position:static;width:auto;height:auto;transform:none!important;cursor:default;overflow:visible}
-#stage.fuori #regia{position:static;opacity:1;pointer-events:auto;border:0;width:max-content}
+#stage.fuori #regia{position:static;opacity:1;pointer-events:auto;border:0}
 #stage.fuori #gmaniglia{display:none}
 #stage.fuori #gcorpo{display:flex;padding-top:10px}
 #titolo{font:800 46px/1.05 "Archivo";font-stretch:125%;text-transform:uppercase;text-wrap:balance;margin-top:10px}
@@ -236,12 +236,17 @@ section{position:absolute;inset:0;display:none}
 #avviso.on{opacity:1}
 #regia{position:absolute;left:10px;top:10px;z-index:60;display:flex;flex-direction:column;gap:7px;padding:0 10px 10px;background:rgba(0,0,0,.96);border:4px solid var(--ghiaccio);opacity:0;pointer-events:none;transition:opacity .12s;font-family:"PressStart"}
 #stage.mouse #regia,#regia.trascina{opacity:1;pointer-events:auto}
-#gcorpo{display:flex;gap:14px;align-items:flex-start}
+#gcorpo{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;align-content:flex-start}
+#regia{width:720px;height:405px;transform-origin:0 0;box-sizing:border-box;overflow:hidden}   /* pannello in 16:9 */
+#regia.mini{width:300px;height:auto}
+#stage.fuori #regia{width:720px;height:auto;transform:none!important;overflow:visible}
 #regia .grp{display:flex;flex-direction:column;gap:6px}
-#regia .g1{width:200px} #regia .g2{width:260px} #regia .g3{width:200px} #regia .g4{width:300px} #regia .g5{width:190px}
+#regia .g1{width:200px} #regia .g2{width:260px} #regia .g3{width:204px} #regia .g4{width:300px} #regia .g5{width:378px}
 #regia #gcorpo button{font-size:9px}
 #regia.mini{padding-bottom:0} #regia.mini #gcorpo{display:none}
-#regia #gmin{position:absolute;right:4px;top:3px;height:22px;width:34px;min-width:0;padding:0;font-size:12px;background:#000;color:#fff;border:0}
+#regia #gmin,#regia #gzm,#regia #gzp{position:absolute;right:4px;top:3px;height:22px;width:66px;min-width:0;padding:0;font-size:8px;background:#000;color:#fff;border:0}
+#regia #gzm{right:108px;width:30px;font-size:12px} #regia #gzp{right:74px;width:30px;font-size:12px}
+#gmaniglia{text-align:left!important;padding-left:12px!important}
 #gmaniglia{position:relative;min-width:230px;margin:0 -10px;padding:9px 0 6px;text-align:center;font-size:10px;background:var(--ghiaccio);color:#000;cursor:grab}
 #regia.trascina #gmaniglia{cursor:grabbing;background:var(--ar)}
 #regia .gr,#aiuto .gr{display:flex;gap:7px}
@@ -251,6 +256,7 @@ section{position:absolute;inset:0;display:none}
 #regia button:disabled{opacity:.35;cursor:default}
 #regia #gdemox{background:#e0102a;color:#fff;border-color:#fff}
 #regia #gdemox[hidden]{display:none}
+#regia #gdemox{flex:2.2}
 #regia #gback{flex:none;width:50px}
 #regia .largo,#aiuto .largo{background:var(--blu);color:#fff}
 #regia .acceso{background:var(--verde);color:#000}
@@ -364,7 +370,7 @@ section{position:absolute;inset:0;display:none}
 
   <!-- ============ menu della regia (compare muovendo il mouse) ============ -->
   <div id="regia">
-    <div id="gmaniglia" title="Trascina per spostare · doppio clic = torna in alto a sinistra">::: REGIA :::<button id="gmin" title="Riduci / apri il menu (M)">–</button></div>
+    <div id="gmaniglia" title="Trascina per spostare · doppio clic = torna in alto a sinistra">::: REGIA :::<button id="gzm" title="Pannello più piccolo">−</button><button id="gzp" title="Pannello più grande">+</button><button id="gmin" title="Riduci / apri il menu (M)">RIDUCI</button></div>
     <div id="gcorpo">
       <div class="grp g1">
         <div class="gr"><button id="gback" title="Categoria precedente (←)">◀</button><button id="gnext" class="largo" title="Avanti (→)">AVANTI ▶</button></div>
@@ -381,14 +387,14 @@ section{position:absolute;inset:0;display:none}
       </div>
       <div class="grp g4">
         <div class="lab">VISTA (V)</div>
-        <div class="gr" id="gvista"><button data-v="voto">VOTO</button><button data-v="tabellone">TABELL.</button><button data-v="classifica">CLASS.</button><button data-v="generale">TOP 20</button></div>
+        <div class="gr" id="gvista"><button data-v="voto">VOTO</button><button data-v="tabellone">TABEL.</button><button data-v="classifica">CLASS.</button><button data-v="generale">TOP 20</button></div>
         <div class="lab">SCHERMO DI VOTO (L)</div>
         <div class="gr" id="glayout"><button data-l="cornice">CORNICE</button><button data-l="colonna">COLONNA</button><button data-l="sopra">SOPRA</button></div>
       </div>
       <div class="grp g5">
         <div class="gr"><button id="gbuchi" title="B">BUCHI</button><button id="gdemo" title="D = voti finti di prova">DEMO</button><button id="gdemox" title="Cancella per sempre tutti i voti finti della demo" hidden>TOGLI DEMO</button></div>
-        <div class="gr"><button id="gfs" title="F">SCHERMO</button><button id="ghelp" title="H">COMANDI</button></div>
-        <div class="gr"><button id="grot" title="R = le categorie ruotano da sole in colonna">ROTAZ.</button><button id="gtm" title="Maiusc+T = 30 secondi in meno a categoria">T −</button><button id="gtv" disabled>3:00</button><button id="gtp" title="T = 30 secondi in più a categoria">T +</button><button id="gpop" title="P = porta questo menu in una finestra a parte">FINESTRA</button></div>
+        <div class="gr"><button id="gfs" title="F">SCHERMO</button><button id="ghelp" title="H">COMANDI</button><button id="gpop" title="P = porta questo menu in una finestra a parte">FINESTRA</button></div>
+        <div class="gr"><button id="grot" title="R = le categorie ruotano da sole in colonna">ROTAZ.</button><button id="gtm" title="Maiusc+T = 30 secondi in meno a categoria">T −</button><button id="gtv" disabled>3:00</button><button id="gtp" title="T = 30 secondi in più a categoria">T +</button></div>
         <div class="gr"><button id="gcolm" title="Rimpicciolisce la colonna (−)">COL. −</button><button id="gcolp" title="Ingrandisce la colonna (+)">COL. +</button></div>
       </div>
     </div>
@@ -1170,7 +1176,7 @@ function rientra() {
 }
 function finestra() {
   if (pop && !pop.closed) { pop.close(); rientra(); return; }
-  pop = window.open('', 'pe_regia', 'popup,width=1290,height=290');
+  pop = window.open('', 'pe_regia', 'popup,width=760,height=460');
   if (!pop) { avviso('IL BROWSER HA BLOCCATO LA FINESTRA: CONSENTI I POPUP PER QUESTO SITO'); return; }
   const d = pop.document; d.title = 'REGIA · PATCH × E-JOY'; d.head.innerHTML = ''; d.body.innerHTML = '';
   document.querySelectorAll('style,link[rel=stylesheet]').forEach(n => { const c = d.importNode(n, true); if (c.tagName === 'LINK') c.href = n.href; d.head.appendChild(c); });
@@ -1243,7 +1249,7 @@ $('#gvista').addEventListener('click', e => { const b = e.target.closest('button
 $('#glayout').addEventListener('click', e => { const b = e.target.closest('button'); if (b) layout(b.dataset.l); });
 $('#gcolm').onclick = () => zoomCol(-1); $('#gcolp').onclick = () => zoomCol(1);
 $('#gbuchi').onclick = buchi; $('#gdemo').onclick = () => { demo = !demo; regia(); };
-function riduci() { const m = $('#regia').classList.toggle('mini'); $('#gmin').textContent = m ? '+' : '–'; try { localStorage.setItem(KEY + '_mini', m ? '1' : ''); } catch (e) {} }
+function riduci() { const m = $('#regia').classList.toggle('mini'); $('#gmin').textContent = m ? 'APRI' : 'RIDUCI'; try { localStorage.setItem(KEY + '_mini', m ? '1' : ''); } catch (e) {} }
 try { if (localStorage.getItem(KEY + '_mini') === '1') riduci(); } catch (e) {}
 $('#gmin').onclick = riduci;
 $('#grot').onclick = rotazione; $('#gtm').onclick = () => tempo(-1); $('#gtp').onclick = () => tempo(1); $('#gpop').onclick = finestra;
@@ -1254,7 +1260,7 @@ function contaDemo() { let n = 0; S.c.forEach(v => { for (const id in v.u) if (e
 function togliDemo() { let n = 0; S.c.forEach(v => { for (const id in v.u) if (eDemo(id)) { delete v.u[id]; n++; } }); for (const id in S.ut) if (eDemo(id)) delete S.ut[id]; demo = false; disegnata = -1; salva(); aiuto(false); render(); regia(); avviso(`TOLTI ${n} VOTI DEMO · DEMO SPENTA`); }
 $('#btoglidemo').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', togliDemo);
 $('#gdemox').onclick = e => dueTempi(e.currentTarget, 'SICURO?', togliDemo);
-setInterval(() => { const b = $('#gdemox'), n = contaDemo(); b.hidden = !n; if (b.dataset.sicuro !== '1') b.textContent = `TOGLI DEMO (${n})`; }, 800);
+setInterval(() => { const b = $('#gdemox'), n = contaDemo(); b.hidden = !n; if (b.dataset.sicuro !== '1') b.textContent = `TOGLI DEMO ${n}`; }, 800);
 $('#bazzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { const tieni = { vista: S.vista, layout: S.layout, buchi: S.buchi }; S = Object.assign(nuovo(), tieni); disegnata = -1; salva(); aiuto(false); render(); });
 $('#bazzcat').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { S.c[S.i] = vuota(); disegnata = -1; salva(); aiuto(false); render(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
@@ -1267,10 +1273,13 @@ $('#regia').addEventListener('mouseenter', () => { sopra = true; });
 $('#regia').addEventListener('mouseleave', () => { sopra = false; nascondi(); });
 /* maniglia: il menu si trascina dove si vuole e resta lì (anche dopo un ricarico); doppio clic = torna al suo posto */
 (() => {
-  const rg = $('#regia'), mn = $('#gmaniglia'), KP = KEY + '_menu3', PRIMA = { x: 10, y: 10 };
-  const metti = p => { const x = lim(p.x, 0, 1920 - rg.offsetWidth), y = lim(p.y, 0, 1080 - Math.min(rg.offsetHeight, 200)); rg.style.left = x + 'px'; rg.style.top = y + 'px'; return { x, y }; };
+  const rg = $('#regia'), mn = $('#gmaniglia'), KP = KEY + '_menu4', KZ = KEY + '_menuz', PRIMA = { x: 10, y: 10 };
+  let z = 1; try { z = lim(parseFloat(localStorage.getItem(KZ)) || 1, .5, 2.4); } catch (e) {}
+  const metti = p => { rg.style.transform = `scale(${z})`; const x = lim(p.x, 0, 1920 - rg.offsetWidth * z), y = lim(p.y, 0, 1080 - Math.min(rg.offsetHeight * z, 120)); rg.style.left = x + 'px'; rg.style.top = y + 'px'; return { x, y }; };
   let pos = PRIMA; try { const s = JSON.parse(localStorage.getItem(KP)); if (s && isFinite(s.x) && isFinite(s.y)) pos = s; } catch (e) {}
   requestAnimationFrame(() => { pos = metti(pos); });
+  const zoomMenu = d => { z = lim(Math.round((z + d * .1) * 10) / 10, .5, 2.4); try { localStorage.setItem(KZ, z); } catch (e) {} pos = metti(pos); avviso(`PANNELLO ${Math.round(z * 100)}%`); };   // il pannello comandi si rimpicciolisce e si ingrandisce
+  $('#gzm').onclick = () => zoomMenu(-1); $('#gzp').onclick = () => zoomMenu(1);
   let da = null;
   mn.addEventListener('pointerdown', e => {
     if (e.button !== 0 || e.target.closest('button')) return;
