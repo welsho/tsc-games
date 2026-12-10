@@ -100,7 +100,13 @@ section{position:absolute;inset:0;display:none}
 #col header{top:12px;height:190px;background:var(--piastra);padding:14px 18px 0}
 #col .sopra{display:flex;justify-content:space-between;align-items:center;height:36px}
 #col .sopra .tga{height:34px}
-#conta{font:400 13px "PressStart";color:var(--ghiaccio)}
+#conta{font:400 13px "PressStart";color:var(--ghiaccio);margin-left:auto;margin-right:12px}
+#codice{font:400 22px "PressStart";background:#fff;color:#000;padding:8px 10px 5px}
+#codice::before{content:"N° "}
+#stage.fuori{position:static;width:auto;height:auto;transform:none!important;cursor:default;overflow:visible}
+#stage.fuori #regia{position:static;opacity:1;pointer-events:auto;border:0;width:max-content}
+#stage.fuori #gmaniglia{display:none}
+#stage.fuori #gcorpo{display:flex;padding-top:10px}
 #titolo{font:800 46px/1.05 "Archivo";font-stretch:125%;text-transform:uppercase;text-wrap:balance;margin-top:10px}
 #titoloEn{font:600 20px "Archivo";color:var(--grigio);margin-top:6px;letter-spacing:.5px}
 
@@ -283,7 +289,7 @@ section{position:absolute;inset:0;display:none}
     <h1>LA SFIDA DELLE CHAT</h1>
     <div class="passi">
       <div class="passo p"><b>1 · PUNTA</b><span>Apri il Pronostico nella chat del tuo canale e punta i punti canale su Team Patch o Team E-Joy.</span></div>
-      <div class="passo"><b>2 · VOTA</b><span>A ogni categoria scrivi in chat solo il numero del candidato, per esempio 3. Puoi cambiarlo finché il voto è aperto.</span></div>
+      <div class="passo"><b>2 · VOTA</b><span>Scrivi in chat numero della categoria e lettera del candidato, per esempio 7B. Puoi votarle tutte quando vuoi, finché il voto è aperto.</span></div>
       <div class="passo e"><b>3 · VINCI</b><span>Un punto alla chat che indovina il vincitore. A fine serata il Pronostico paga chi ha puntato sulla squadra davanti.</span></div>
     </div>
     <p class="stati"><span id="siP" class="stato-chat"><i class="dot"></i><b></b></span><span id="siE" class="stato-chat"><i class="dot"></i><b></b></span></p>
@@ -299,7 +305,7 @@ section{position:absolute;inset:0;display:none}
     </div>
     <div id="col">
       <header>
-        <div class="sopra"><img class="tga" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9IjE3ODAuMjE0NCIgaGVpZ2h0PSI2MDUuNjkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIHN0eWxlPSJmaWxsOiNGRjlGNTk7IHN0cm9rZS13aWR0aDoxLjg1OyI+CiA8cGF0aCBkPSJNIDQ0Mi4yNzM5NSw0MzIuMjIxMDUgNTU3Ljg2NzUsMzE2LjYyNzUgNTg4LjAyMjUsMjE2LjExMTQ1IDQ0Mi4yNzM5NSwzNjEuODYgWiIgLz4KIDxwYXRoIGQ9Ik0gMzAuMTU1LDEwMC41MTY2MSAyOTEuNDk4OTUsMzYxLjg2IHYgNzAuMzYxMDUgbCAzNS4xNzk2LC0zNS4xNzk2IDQwLjIwNzksNDAuMjA2MDUgdiA3MC4zNjEwNSBsIDM1LjE3OTYsLTM1LjE3OTYgNzMuMDc2ODUsNzMuMDc1IEwgNDk1LjA0NTIsNDk1LjA0NTIgMCwwIFoiIC8+CiA8cGF0aCBkPSJtIDk1LjQ5MDg5LDMxNi42Mjc1IDEyMC42MjA1NiwxMjAuNjIgLTU3Ljc5NzcsNTcuNzk3NyAxOS45MDIzLDUwLjQ1ODc1IDczLjA3NSwtNzMuMDc1IDQwLjIwNzksNDAuMjA2MDUgLTkwLjQ2NSw5MC40NjUgSCAyNzEuMzk1IEwgMzI2LjY3ODU1LDU0Ny44MTY0NSAzODEuOTYzOTUsNjAzLjEgSCA0NTIuMzI1IEwgNjUuMzM1ODksMjE2LjExMTQ1IFoiIC8+CiA8cGF0aCBkPSJtIDM2Ni44ODY0NSwyODYuNDcyNSB2IDcwLjM2MTA1IEwgNjIzLjIwMzk1LDEwMC41MTY2MSA2NTMuMzU4OTUsMCBaIiAvPgogPHBhdGggZD0iTSA4NTMuMTg0ODUsMTc5Ljk3MTE0IFYgMzYuNTA4NDYgSCA5MDUuNjM0MiBWIDAgSCA3NjIuNDI3NTUgdiAzNi41MDg0NiBoIDUyLjcwNjUgdiAxNDMuNDYyNjggeiIgLz4KIDxwYXRoIGQ9Im0gODM0LjcxNDQ1LDM5NC4xMTY2IGMgNTAuOTA2NDUsMCA4OC45NTcyNSwtMzQuOTY2ODUgODguOTU3MjUsLTg2LjY0NDc1IDAsLTYuNjg0MDUgLTAuNTE0MywtMTUuNjgyNDUgLTEuNTQyOSwtMjAuODIzNiBoIC04Ny42MTYgdiAzNi43NjUwNSBoIDQ5LjgyMjM1IGMgLTUuOTE0NDUsMjAuMzExMTUgLTIzLjY1NDEsMzMuNjc5MjUgLTQ2Ljc5MzksMzMuNjc5MjUgLTMyLjM5MzUsMCAtNTQuNzYxODUsLTIzLjkwOTQgLTU0Ljc2MTg1LC01NS41MzMzIDAsLTMxLjYyMzkgMjIuMzY4MzUsLTU1LjUzMzMgNTEuOTM1MDUsLTU1LjUzMzMgMTguNzY4MjUsMCAzNi43NjUwNSw5Ljc2OTg1IDQyLjQyMDUsMjUuMTk1MTUgaCA0My4xOTM4IGMgLTUuMzk4MywtMzIuOTA3OCAtNDIuNjc5NSwtNjIuMjE5MiAtODUuNjE0MywtNjIuMjE5MiAtNTEuOTM1MDUsMCAtOTEuMDE0NDUsMzkuODUwODUgLTkxLjAxNDQ1LDkyLjU1NzM1IDAsNTIuNzA2NSAzOS4wNzk0LDkyLjU1NzM1IDkxLjAxNDQ1LDkyLjU1NzM1IHoiIC8+CiA8cGF0aCBkPSJtIDEwMjUuMTAxNywyMTEuNTczNCBoIC0zMC44NTI1IGwgLTcxLjIxNzYsMTc5Ljk3MTcgaCA0MC4zNjUxNSBsIDExLjU2OTksLTMwLjA4MSBoIDY5LjE2MDQ1IGwgMTEuMzEyNywzMC4wODEgaCA0MS4zOTM4IHogbSAtMzcuMjc5NCwxMTYuNzIzOSAyMS44NTQxLC01Ny4wNzYyIDIxLjU5NSw1Ny4wNzYyIHoiIC8+CiA8cGF0aCBkPSJtIDg0OC45MzU0LDQyMy4xNDY4IGggLTMwLjg1MjQ1IGwgLTcxLjIxNzYsMTc5Ljk3MTcgaCA0MC4zNjUxNSBsIDExLjU2OTksLTMwLjA4MSBoIDY5LjE2MDQgbCAxMS4zMTI3NSwzMC4wODEgaCA0MS4zOTE5IHogbSAtMzcuMjgxMiwxMTYuNzI1NzUgMjEuODU0MDUsLTU3LjA3ODA1IDIxLjU5NjksNTcuMDc4MDUgeiIgLz4KIDxwYXRoIGQ9Im0gMTEyMy41OTk0LDQyMy4xNDY4IC00Ni4zNTkyLDExNS42OTcxNSAtMzcuMjc5MywtMTE1LjY5NzE1IGggLTMwLjU5NTQgTCA5NzIuMDg2Miw1MzguODQzOTUgOTI1LjIxNDYsNDIzLjE0NjggaCAtNDAuNjIyMyBsIDcxLjI5NzE1LDE3OS45NzE3IGggMzAuODUyNDUgbCAzNy41MzY1LC0xMTUuNjk1MyAzNy43OTM3LDExNS42OTUzIGggMzAuNTk1MyBsIDcwLjc4MjgsLTE3OS45NzE3IHoiIC8+CiA8cGF0aCBkPSJtIDEyMzAuMjE4Niw0MjMuMTQ4NjUgaCAtMzAuODUyNSBsIC03MS4yMTU4LDE3OS45Njk4NSBoIDQwLjM2MzMgbCAxMS41Njk5LC0zMC4wODEgaCA2OS4xNjA1IGwgMTEuMzEyNywzMC4wODEgaCA0MS4zOTM3IHogbSAtMzcuMjc5NCwxMTYuNzIzOSAyMS44NTQxLC01Ny4wNzYyIDIxLjU5NjksNTcuMDc2MiB6IiAvPgogPHBhdGggZD0ibSAxMzE3Ljc3NTMsNjAzLjExODUgaCAzOC4wNTA4IHYgLTY4LjY0NjEgaCAxOS41Mzk4IGwgNDAuNjIyMyw2OC42NDYxIGggNDYuMjc3OCBsIC00Ny4zMDY0LC03NC41NTg3IGMgMTcuOTk2OCwtOC43NDEyNSAyOC43OTUzLC0yNi40ODA5IDI4Ljc5NTMsLTQ5Ljg3Nzg1IDAsLTMwLjg1MjQ1IC0yNi40ODA5LC01NS41MzMzIC01Ni44MTkxLC01NS41MzMzIGggLTY5LjE2MDQgeiBtIDM4LjA1MDgsLTEwNS4xNTQgdiAtMzguMDUwOCBoIDMwLjA4MTEgYyAxMS4wNTU2LDAgMTkuNTM5Nyw3Ljk2OTggMTkuNTM5NywxOC43NjgyNSAwLDEwLjc5ODQ1IC04LjQ4NDEsMTkuMjgyNTUgLTE5LjUzOTcsMTkuMjgyNTUgeiIgLz4KIDxwYXRoIGQ9Im0gMTUzOC4xNjAzLDQyMy4xNDg2NSBoIC02MS43MDQ4IFYgNjAzLjExODUgaCA2MS43MDQ4IGMgNTEuNjc2MSwwIDkxLjAxMjYsLTM4LjU2NTEgOTEuMDEyNiwtOTAuNzU1NDUgMCwtNTEuMTYzNiAtMzkuMzM2NSwtODkuMjE0NCAtOTEuMDEyNiwtODkuMjE0NCB6IG0gLTIzLjY1NCwxNDMuNDYxOTUgViA0NTkuNjU2NTUgaCAyNi4yMjM3IGMgMjguNzk1MywwIDQ5LjM2MzQsMjIuMTExMiA0OS4zNjM0LDUyLjcwNjUgMCwzMS4xMDc3NSAtMjAuODI1Myw1NC4yNDc1NSAtNDkuMzYzNCw1NC4yNDc1NSB6IiAvPgogPHBhdGggZD0ibSAxNzE0LjEzOTcsNjA1LjY5IGMgMzguMDUwOCwwIDY2LjA3NDYsLTIzLjY1NDEgNjYuMDc0NiwtNTUuNTMzMyAwLC02OC42NDYxIC05NS4xMjcsLTQ2Ljc5MzkgLTk1LjEyNywtNzYuNjE3NzUgMCwtMTAuNTM5NDUgOC45OTg0LC0xNi45NjgyIDIzLjM5NTIsLTE2Ljk2ODIgMTYuNDU1NywwIDI2LjQ4MjcsMTAuMjg0MTUgMjYuNzM5OSwyMy45MTEyNSBoIDM5LjMzNjQgYyAwLC0zMS42MjM5IC0yMC4zMTEsLTU5LjkwNDg1IC02NC43OTA3LC01OS45MDQ4NSAtMzUuNDc5MiwwIC02MS45NjAyLDIyLjM2ODM1IC02MS45NjAyLDUzLjIxODk1IDAsNjUuODE5MyA5NC42MTI3LDQ0LjQ3OTU1IDk0LjYxMjcsNzYuMzYwNiAwLDExLjgyNzA1IC0xMS41Njk5LDE5LjUzOTcgLTI4LjI4MDksMTkuNTM5NyAtMTcuOTk2NywwIC0zMC41OTUzLC0xMC4yODQxNSAtMzAuNTk1MywtMjYuMjI1NiBoIC0zNy41MzY1IGMgMCwzNS45OTU0NSAyOC43OTUyLDYyLjIxOTIgNjguMTMxOCw2Mi4yMTkyIHoiIC8+CiA8cGF0aCBkPSJtIDEzMzQuOTMyMywyMTEuNTczNCB2IDE3OS45NzE3IGggMTEwLjAzOTkgdiAtMzYuNTA3OSBoIC03MS45ODkxIHYgLTM4LjA1MDggaCA2NC4yNzY0IHYgLTM2LjUwOTc1IGggLTY0LjI3NjQgdiAtMzIuMzkzNSBoIDcxLjk4OTEgViAyMTEuNTczNCBaIiAvPgogPHBhdGggZD0iTSAxMDQ2Ljg2NSwwIFYgNjguNjQ2MSBIIDk3MC4yNDkxNSBWIDAgaCAtMzguMDUwOCB2IDE3OS45NzExNCBoIDM4LjA1MDggdiAtNzQuODE2NTggaCA3Ni42MTU4NSB2IDc0LjgxNjU4IGggMzguMDUyNyBWIDAgWiIgLz4KIDxwYXRoIGQ9Im0gMTExMi4yMjE5LDM5MS41NDUxIGggMzguMDUwNyBWIDI4NS44NzY4IGwgNDQuNzM2OCwxMDUuNjY4MyBoIDI3Ljc2NjYgbCA0NS43NjM1LC0xMDUuNjY4MyB2IDEwNS42NjgzIGggMzguMzA3OSBWIDIxMS41NzM0IGggLTM5LjA3OTQgbCAtNTYuMDQ3NiwxMjMuOTI0MSAtNTMuMjIwOCwtMTIzLjkyNDEgaCAtNDYuMjc3NyB6IiAvPgogPHBhdGggZD0ibSAxMTEyLjIyMTksMCB2IDE3OS45NzExNCBoIDExMC4wMzk4IHYgLTM2LjUwODQ1IGggLTcxLjk4OTEgdiAtMzguMDUwOTggaCA2NC4yNzY1IFYgNjguOTAzMjUgaCAtNjQuMjc2NSBWIDM2LjUwODQ2IGggNzEuOTg5MSBWIDAgWiIgLz4KPC9nPgo8L3N2Zz4=" alt=""><span id="conta"></span></div>
+        <div class="sopra"><img class="tga" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+Cjxzdmcgd2lkdGg9IjE3ODAuMjE0NCIgaGVpZ2h0PSI2MDUuNjkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIHN0eWxlPSJmaWxsOiNGRjlGNTk7IHN0cm9rZS13aWR0aDoxLjg1OyI+CiA8cGF0aCBkPSJNIDQ0Mi4yNzM5NSw0MzIuMjIxMDUgNTU3Ljg2NzUsMzE2LjYyNzUgNTg4LjAyMjUsMjE2LjExMTQ1IDQ0Mi4yNzM5NSwzNjEuODYgWiIgLz4KIDxwYXRoIGQ9Ik0gMzAuMTU1LDEwMC41MTY2MSAyOTEuNDk4OTUsMzYxLjg2IHYgNzAuMzYxMDUgbCAzNS4xNzk2LC0zNS4xNzk2IDQwLjIwNzksNDAuMjA2MDUgdiA3MC4zNjEwNSBsIDM1LjE3OTYsLTM1LjE3OTYgNzMuMDc2ODUsNzMuMDc1IEwgNDk1LjA0NTIsNDk1LjA0NTIgMCwwIFoiIC8+CiA8cGF0aCBkPSJtIDk1LjQ5MDg5LDMxNi42Mjc1IDEyMC42MjA1NiwxMjAuNjIgLTU3Ljc5NzcsNTcuNzk3NyAxOS45MDIzLDUwLjQ1ODc1IDczLjA3NSwtNzMuMDc1IDQwLjIwNzksNDAuMjA2MDUgLTkwLjQ2NSw5MC40NjUgSCAyNzEuMzk1IEwgMzI2LjY3ODU1LDU0Ny44MTY0NSAzODEuOTYzOTUsNjAzLjEgSCA0NTIuMzI1IEwgNjUuMzM1ODksMjE2LjExMTQ1IFoiIC8+CiA8cGF0aCBkPSJtIDM2Ni44ODY0NSwyODYuNDcyNSB2IDcwLjM2MTA1IEwgNjIzLjIwMzk1LDEwMC41MTY2MSA2NTMuMzU4OTUsMCBaIiAvPgogPHBhdGggZD0iTSA4NTMuMTg0ODUsMTc5Ljk3MTE0IFYgMzYuNTA4NDYgSCA5MDUuNjM0MiBWIDAgSCA3NjIuNDI3NTUgdiAzNi41MDg0NiBoIDUyLjcwNjUgdiAxNDMuNDYyNjggeiIgLz4KIDxwYXRoIGQ9Im0gODM0LjcxNDQ1LDM5NC4xMTY2IGMgNTAuOTA2NDUsMCA4OC45NTcyNSwtMzQuOTY2ODUgODguOTU3MjUsLTg2LjY0NDc1IDAsLTYuNjg0MDUgLTAuNTE0MywtMTUuNjgyNDUgLTEuNTQyOSwtMjAuODIzNiBoIC04Ny42MTYgdiAzNi43NjUwNSBoIDQ5LjgyMjM1IGMgLTUuOTE0NDUsMjAuMzExMTUgLTIzLjY1NDEsMzMuNjc5MjUgLTQ2Ljc5MzksMzMuNjc5MjUgLTMyLjM5MzUsMCAtNTQuNzYxODUsLTIzLjkwOTQgLTU0Ljc2MTg1LC01NS41MzMzIDAsLTMxLjYyMzkgMjIuMzY4MzUsLTU1LjUzMzMgNTEuOTM1MDUsLTU1LjUzMzMgMTguNzY4MjUsMCAzNi43NjUwNSw5Ljc2OTg1IDQyLjQyMDUsMjUuMTk1MTUgaCA0My4xOTM4IGMgLTUuMzk4MywtMzIuOTA3OCAtNDIuNjc5NSwtNjIuMjE5MiAtODUuNjE0MywtNjIuMjE5MiAtNTEuOTM1MDUsMCAtOTEuMDE0NDUsMzkuODUwODUgLTkxLjAxNDQ1LDkyLjU1NzM1IDAsNTIuNzA2NSAzOS4wNzk0LDkyLjU1NzM1IDkxLjAxNDQ1LDkyLjU1NzM1IHoiIC8+CiA8cGF0aCBkPSJtIDEwMjUuMTAxNywyMTEuNTczNCBoIC0zMC44NTI1IGwgLTcxLjIxNzYsMTc5Ljk3MTcgaCA0MC4zNjUxNSBsIDExLjU2OTksLTMwLjA4MSBoIDY5LjE2MDQ1IGwgMTEuMzEyNywzMC4wODEgaCA0MS4zOTM4IHogbSAtMzcuMjc5NCwxMTYuNzIzOSAyMS44NTQxLC01Ny4wNzYyIDIxLjU5NSw1Ny4wNzYyIHoiIC8+CiA8cGF0aCBkPSJtIDg0OC45MzU0LDQyMy4xNDY4IGggLTMwLjg1MjQ1IGwgLTcxLjIxNzYsMTc5Ljk3MTcgaCA0MC4zNjUxNSBsIDExLjU2OTksLTMwLjA4MSBoIDY5LjE2MDQgbCAxMS4zMTI3NSwzMC4wODEgaCA0MS4zOTE5IHogbSAtMzcuMjgxMiwxMTYuNzI1NzUgMjEuODU0MDUsLTU3LjA3ODA1IDIxLjU5NjksNTcuMDc4MDUgeiIgLz4KIDxwYXRoIGQ9Im0gMTEyMy41OTk0LDQyMy4xNDY4IC00Ni4zNTkyLDExNS42OTcxNSAtMzcuMjc5MywtMTE1LjY5NzE1IGggLTMwLjU5NTQgTCA5NzIuMDg2Miw1MzguODQzOTUgOTI1LjIxNDYsNDIzLjE0NjggaCAtNDAuNjIyMyBsIDcxLjI5NzE1LDE3OS45NzE3IGggMzAuODUyNDUgbCAzNy41MzY1LC0xMTUuNjk1MyAzNy43OTM3LDExNS42OTUzIGggMzAuNTk1MyBsIDcwLjc4MjgsLTE3OS45NzE3IHoiIC8+CiA8cGF0aCBkPSJtIDEyMzAuMjE4Niw0MjMuMTQ4NjUgaCAtMzAuODUyNSBsIC03MS4yMTU4LDE3OS45Njk4NSBoIDQwLjM2MzMgbCAxMS41Njk5LC0zMC4wODEgaCA2OS4xNjA1IGwgMTEuMzEyNywzMC4wODEgaCA0MS4zOTM3IHogbSAtMzcuMjc5NCwxMTYuNzIzOSAyMS44NTQxLC01Ny4wNzYyIDIxLjU5NjksNTcuMDc2MiB6IiAvPgogPHBhdGggZD0ibSAxMzE3Ljc3NTMsNjAzLjExODUgaCAzOC4wNTA4IHYgLTY4LjY0NjEgaCAxOS41Mzk4IGwgNDAuNjIyMyw2OC42NDYxIGggNDYuMjc3OCBsIC00Ny4zMDY0LC03NC41NTg3IGMgMTcuOTk2OCwtOC43NDEyNSAyOC43OTUzLC0yNi40ODA5IDI4Ljc5NTMsLTQ5Ljg3Nzg1IDAsLTMwLjg1MjQ1IC0yNi40ODA5LC01NS41MzMzIC01Ni44MTkxLC01NS41MzMzIGggLTY5LjE2MDQgeiBtIDM4LjA1MDgsLTEwNS4xNTQgdiAtMzguMDUwOCBoIDMwLjA4MTEgYyAxMS4wNTU2LDAgMTkuNTM5Nyw3Ljk2OTggMTkuNTM5NywxOC43NjgyNSAwLDEwLjc5ODQ1IC04LjQ4NDEsMTkuMjgyNTUgLTE5LjUzOTcsMTkuMjgyNTUgeiIgLz4KIDxwYXRoIGQ9Im0gMTUzOC4xNjAzLDQyMy4xNDg2NSBoIC02MS43MDQ4IFYgNjAzLjExODUgaCA2MS43MDQ4IGMgNTEuNjc2MSwwIDkxLjAxMjYsLTM4LjU2NTEgOTEuMDEyNiwtOTAuNzU1NDUgMCwtNTEuMTYzNiAtMzkuMzM2NSwtODkuMjE0NCAtOTEuMDEyNiwtODkuMjE0NCB6IG0gLTIzLjY1NCwxNDMuNDYxOTUgViA0NTkuNjU2NTUgaCAyNi4yMjM3IGMgMjguNzk1MywwIDQ5LjM2MzQsMjIuMTExMiA0OS4zNjM0LDUyLjcwNjUgMCwzMS4xMDc3NSAtMjAuODI1Myw1NC4yNDc1NSAtNDkuMzYzNCw1NC4yNDc1NSB6IiAvPgogPHBhdGggZD0ibSAxNzE0LjEzOTcsNjA1LjY5IGMgMzguMDUwOCwwIDY2LjA3NDYsLTIzLjY1NDEgNjYuMDc0NiwtNTUuNTMzMyAwLC02OC42NDYxIC05NS4xMjcsLTQ2Ljc5MzkgLTk1LjEyNywtNzYuNjE3NzUgMCwtMTAuNTM5NDUgOC45OTg0LC0xNi45NjgyIDIzLjM5NTIsLTE2Ljk2ODIgMTYuNDU1NywwIDI2LjQ4MjcsMTAuMjg0MTUgMjYuNzM5OSwyMy45MTEyNSBoIDM5LjMzNjQgYyAwLC0zMS42MjM5IC0yMC4zMTEsLTU5LjkwNDg1IC02NC43OTA3LC01OS45MDQ4NSAtMzUuNDc5MiwwIC02MS45NjAyLDIyLjM2ODM1IC02MS45NjAyLDUzLjIxODk1IDAsNjUuODE5MyA5NC42MTI3LDQ0LjQ3OTU1IDk0LjYxMjcsNzYuMzYwNiAwLDExLjgyNzA1IC0xMS41Njk5LDE5LjUzOTcgLTI4LjI4MDksMTkuNTM5NyAtMTcuOTk2NywwIC0zMC41OTUzLC0xMC4yODQxNSAtMzAuNTk1MywtMjYuMjI1NiBoIC0zNy41MzY1IGMgMCwzNS45OTU0NSAyOC43OTUyLDYyLjIxOTIgNjguMTMxOCw2Mi4yMTkyIHoiIC8+CiA8cGF0aCBkPSJtIDEzMzQuOTMyMywyMTEuNTczNCB2IDE3OS45NzE3IGggMTEwLjAzOTkgdiAtMzYuNTA3OSBoIC03MS45ODkxIHYgLTM4LjA1MDggaCA2NC4yNzY0IHYgLTM2LjUwOTc1IGggLTY0LjI3NjQgdiAtMzIuMzkzNSBoIDcxLjk4OTEgViAyMTEuNTczNCBaIiAvPgogPHBhdGggZD0iTSAxMDQ2Ljg2NSwwIFYgNjguNjQ2MSBIIDk3MC4yNDkxNSBWIDAgaCAtMzguMDUwOCB2IDE3OS45NzExNCBoIDM4LjA1MDggdiAtNzQuODE2NTggaCA3Ni42MTU4NSB2IDc0LjgxNjU4IGggMzguMDUyNyBWIDAgWiIgLz4KIDxwYXRoIGQ9Im0gMTExMi4yMjE5LDM5MS41NDUxIGggMzguMDUwNyBWIDI4NS44NzY4IGwgNDQuNzM2OCwxMDUuNjY4MyBoIDI3Ljc2NjYgbCA0NS43NjM1LC0xMDUuNjY4MyB2IDEwNS42NjgzIGggMzguMzA3OSBWIDIxMS41NzM0IGggLTM5LjA3OTQgbCAtNTYuMDQ3NiwxMjMuOTI0MSAtNTMuMjIwOCwtMTIzLjkyNDEgaCAtNDYuMjc3NyB6IiAvPgogPHBhdGggZD0ibSAxMTEyLjIyMTksMCB2IDE3OS45NzExNCBoIDExMC4wMzk4IHYgLTM2LjUwODQ1IGggLTcxLjk4OTEgdiAtMzguMDUwOTggaCA2NC4yNzY1IFYgNjguOTAzMjUgaCAtNjQuMjc2NSBWIDM2LjUwODQ2IGggNzEuOTg5MSBWIDAgWiIgLz4KPC9nPgo8L3N2Zz4=" alt=""><span id="conta"></span><b id="codice"></b></div>
         <h1 id="titolo"></h1>
         <div id="titoloEn"></div>
       </header>
@@ -358,14 +364,14 @@ section{position:absolute;inset:0;display:none}
       <div class="grp g1">
         <div class="gr"><button id="gback" title="Categoria precedente (←)">◀</button><button id="gnext" class="largo" title="Avanti (→)">AVANTI ▶</button></div>
         <select id="gsalta" title="Salta a una categoria"></select>
-        <div class="gr v"><button id="gspazio" class="largo" title="Spazio">APRI IL VOTO</button></div>
+        <div class="gr v"><button id="gspazio" class="largo" title="Spazio: chiude o riapre il voto su tutte le categorie">CHIUDI VOTO SU TUTTE</button></div>
       </div>
       <div class="grp g2 v">
         <div class="lab">PRONOSTICI DEGLI HOST</div>
         <div id="ghost"></div>
       </div>
       <div class="grp g3 v">
-        <div class="lab">VINCITORE (1-6)</div>
+        <div class="lab">VINCITORE (A VOTO CHIUSO)</div>
         <div class="gr" id="gwin"></div>
       </div>
       <div class="grp g4">
@@ -377,6 +383,7 @@ section{position:absolute;inset:0;display:none}
       <div class="grp g5">
         <div class="gr"><button id="gbuchi" title="B">BUCHI</button><button id="gdemo" title="D = voti finti di prova">DEMO</button></div>
         <div class="gr"><button id="gfs" title="F">SCHERMO</button><button id="ghelp" title="H">COMANDI</button></div>
+        <div class="gr"><button id="grot" title="R = le categorie ruotano da sole in colonna">ROTAZ.</button><button id="gpop" title="P = porta questo menu in una finestra a parte">FINESTRA</button></div>
         <div class="gr"><button id="gcolm" title="Rimpicciolisce la colonna (−)">COL. −</button><button id="gcolp" title="Ingrandisce la colonna (+)">COL. +</button></div>
       </div>
     </div>
@@ -387,11 +394,13 @@ section{position:absolute;inset:0;display:none}
     <div class="box">
       <h3>COMANDI REGIA</h3>
       <table>
-        <tr><td>→ / INVIO</td><td>categoria successiva</td></tr>
+        <tr><td>→ / INVIO</td><td>categoria successiva (riparte il conto dei 5 minuti)</td></tr>
         <tr><td>←</td><td>categoria precedente</td></tr>
-        <tr><td>SPAZIO</td><td>apri il voto · chiudi il voto · riapri</td></tr>
-        <tr><td>1 - 6</td><td>segna il vincitore ufficiale (stesso tasto = toglie); se il voto è aperto lo chiude</td></tr>
-        <tr><td>CLIC SUL NOME</td><td>segna come vincitore il candidato cliccato, nella colonna o nel tabellone (un altro clic lo toglie)</td></tr>
+        <tr><td>SPAZIO</td><td>chiude il voto su tutte le categorie insieme (di nuovo = lo riapre)</td></tr>
+        <tr><td>1 - 6</td><td>a voto chiuso: segna il vincitore vero (1 = A, 2 = B...); lo stesso tasto lo toglie</td></tr>
+        <tr><td>R</td><td>rotazione automatica delle categorie in colonna, 5 minuti l'una (accesa / spenta)</td></tr>
+        <tr><td>P</td><td>porta il menu di regia in una finestra a parte (di nuovo = lo rimette nella pagina)</td></tr>
+        <tr><td>CLIC SUL NOME</td><td>a voto chiuso: segna come vincitore il candidato cliccato, in colonna o nel tabellone</td></tr>
         <tr><td>V</td><td>vista: voto · tabellone · classifica per chat · classifica generale</td></tr>
         <tr><td>L</td><td>schermo di voto: cornice · solo colonna · sopra il feed</td></tr>
         <tr><td>+ / −</td><td>in COLONNA e SOPRA: ingrandisce / rimpicciolisce la colonna, che si sposta trascinandola (doppio clic = torna a destra)</td></tr>
@@ -401,7 +410,7 @@ section{position:absolute;inset:0;display:none}
         <tr><td>F</td><td>schermo intero</td></tr>
         <tr><td>H</td><td>apri / chiudi questa finestra</td></tr>
       </table>
-      <p class="nota">I pronostici di Ale, Ema, Dagne e Marco si segnano dal menu regia. Tutto resta salvato in questo browser.</p>
+      <p class="nota">La chat vota scrivendo numero della categoria e lettera, per esempio 7B: vale per tutte le categorie finché il voto è aperto. I pronostici di ALE, EMA, DAGNE e MARCO si segnano dal menu regia. Tutto resta salvato in questo browser.</p>
       <div class="canale">
         <label for="canP">CHAT PATCH</label><input id="canP" spellcheck="false" autocomplete="off">
         <label for="canE">CHAT E-JOY</label><input id="canE" spellcheck="false" autocomplete="off">
@@ -849,8 +858,12 @@ window.PE_TGA = {
 'use strict';
 const D = window.PE_TGA, CAT = D.categorie, N = CAT.length, SQ = ['p', 'e'];
 const HOST = []; SQ.forEach(t => D.squadre[t].host.forEach(([id, nome]) => HOST.push({ id, nome, t })));
-const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s), stage = $('#stage');
-const QS = new URLSearchParams(location.search), KEY = 'pe_tga2026';
+let RG = null, pop = null;                             // RG = menu di regia (può stare in una finestra a parte), pop = quella finestra
+const $ = s => document.querySelector(s) || (RG ? (s === '#regia' ? RG : RG.querySelector(s)) : null);
+const $$ = s => [...document.querySelectorAll(s), ...(RG && RG.ownerDocument !== document ? RG.querySelectorAll(s) : [])];
+const stage = $('#stage'); RG = $('#regia');
+const LET = 'ABCDEFGHI';                               // i candidati si votano con la lettera, le categorie con il numero: «7B»
+const QS = new URLSearchParams(location.search), KEY = 'pe_tga2026b';
 const lim = (v, a, b) => Math.max(a, Math.min(b, v));
 const due = n => String(n).padStart(2, '0');
 const somma = a => a.reduce((x, y) => x + y, 0);
@@ -861,9 +874,9 @@ function scala() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); st
 addEventListener('resize', scala); scala();
 
 /* ------------------------------------------------------------------ stato della serata */
-// categoria: st = attesa · aperto · chiuso · fatto (vincitore segnato); u = voti {idUtente: [numero, secondi dall'apertura]}; h = pronostici host
-const vuota = () => ({ st: 'attesa', u: {}, h: {}, win: null, t0: 0 });
-const nuovo = () => ({ fase: 'intro', i: 0, vista: 'voto', layout: 'cornice', buchi: 'trasparente', c: CAT.map(vuota), ut: {} });   // ut = {idUtente: [nome, squadra]}
+// S.aperto = il voto è aperto su tutte le categorie insieme (parte quando parte il gioco); categoria: u = voti {idUtente: [numero, secondi]}, h = pronostici host, win = vincitore
+const vuota = () => ({ u: {}, h: {}, win: null });
+const nuovo = () => ({ fase: 'intro', i: 0, vista: 'voto', layout: 'cornice', buchi: 'trasparente', aperto: false, t0: 0, rot: true, c: CAT.map(vuota), ut: {} });   // ut = {idUtente: [nome, squadra]}
 function leggi() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
@@ -877,6 +890,7 @@ let tSalva = 0;
 const salvaPigro = () => { if (!tSalva) tSalva = setTimeout(() => { tSalva = 0; salva(); }, 1500); };
 addEventListener('beforeunload', salva);
 const V = () => S.c[S.i];
+const stDi = k => S.c[k].win ? 'fatto' : S.aperto ? 'aperto' : 'chiuso';
 
 /* conteggio di una categoria: voti per candidato e per chat, e il pronostico di ogni chat (il più votato; a pari voti chi ci è arrivato prima) */
 function esito(k) {
@@ -901,7 +915,7 @@ function conti() {
   const sq = { p: 0, e: 0 }, G = {}, GH = {}; let fatte = 0;
   const riga = (id, nome, t, host) => G[id] || (G[id] = { id, nome, t, host, pt: 0, goty: 0, tm: host ? 1e9 : 0 });
   CAT.forEach((c, k) => {
-    const v = S.c[k]; if (v.st !== 'fatto' || !v.win) return;
+    const v = S.c[k]; if (!v.win) return;
     fatte++;
     const e = esito(k), g = c.id === D.goty;
     SQ.forEach(t => { if (e.pick[t] === v.win) sq[t]++; });
@@ -936,22 +950,22 @@ function creaRighe() {
   c.cand.forEach((x, j) => {
     const r = document.createElement('div');
     r.className = 'riga'; r.dataset.n = j + 1; r.style.setProperty('--h', h + 'px'); r.style.transform = `translateY(${j * passo}px)`;
-    r.innerHTML = `<div class="num">${j + 1}</div><div class="nome"></div><div class="sub"></div><div class="hh"></div>` +
+    r.innerHTML = `<div class="num">${LET[j]}</div><div class="nome"></div><div class="sub"></div><div class="hh"></div>` +
       `<div class="dice"><b class="dp">patch dice</b><b class="de">E-JOY DICE</b></div>` +
       `<div class="perc"><b>0%</b></div><div class="mini"><span class="mp">0%</span><span class="me">0%</span></div><div class="barra"><i class="bp"></i><i class="be"></i></div>`;
     r.querySelector('.nome').textContent = x[0]; r.querySelector('.sub').textContent = x[1] || '';
     lista.appendChild(r);
     const t = document.createElement('div');
     t.className = 'tr'; t.dataset.n = j + 1; t.style.setProperty('--h', th + 'px'); t.style.top = j * tp + 'px';
-    t.innerHTML = `<div class="lato p"><i></i><b>0%</b><div class="hh"></div></div><div class="targa"><em>${j + 1}</em><span></span><b>0%</b></div><div class="lato e"><i></i><b>0%</b><div class="hh"></div></div>`;
+    t.innerHTML = `<div class="lato p"><i></i><b>0%</b><div class="hh"></div></div><div class="targa"><em>${LET[j]}</em><span></span><b>0%</b></div><div class="lato e"><i></i><b>0%</b><div class="hh"></div></div>`;
     t.querySelector('.targa span').textContent = x[0];
     tl.appendChild(t);
   });
-  $('#conta').textContent = `${due(S.i + 1)} / ${N}`;
+  $('#codice').textContent = S.i + 1;
   $('#titolo').textContent = c.it; $('#titoloEn').textContent = c.en;
-  $('#tTitolo').textContent = c.it; $('#tEn').textContent = c.en;
-  $('#ghost').innerHTML = HOST.map(hh => `<div class="hr ${hh.t}" data-h="${hh.id}"><span>${hh.nome.toUpperCase()}</span>${c.cand.map((_, j) => `<button data-n="${j + 1}">${j + 1}</button>`).join('')}</div>`).join('');
-  $('#gwin').innerHTML = c.cand.map((_, j) => `<button data-n="${j + 1}">${j + 1}</button>`).join('');
+  $('#tTitolo').textContent = `${S.i + 1} · ${c.it}`; $('#tEn').textContent = c.en;
+  $('#ghost').innerHTML = HOST.map(hh => `<div class="hr ${hh.t}" data-h="${hh.id}"><span>${hh.nome.toUpperCase()}</span>${c.cand.map((_, j) => `<button data-n="${j + 1}">${LET[j]}</button>`).join('')}</div>`).join('');
+  $('#gwin').innerHTML = c.cand.map((_, j) => `<button data-n="${j + 1}">${LET[j]}</button>`).join('');
   disegnata = S.i; misurata = '';
 }
 let misurata = '';
@@ -964,9 +978,9 @@ function misura() {                                    // i testi si misurano so
 }
 function piede(e, v, c) {
   const nome = n => c.cand[n - 1][0];
-  if (v.st === 'attesa') return ['attesa', 'VOTO TRA POCO', 'Prepara il numero'];
-  if (v.st === 'aperto') return ['aperto', 'VOTO APERTO', `Scrivi il numero in chat · ${e.tt} ${e.tt === 1 ? 'voto' : 'voti'}`];
-  if (v.st === 'fatto') {
+  const st = stDi(S.i);
+  if (st === 'aperto') return ['aperto', `VOTA: ${S.i + 1} + LETTERA`, `Scrivi in chat per esempio ${S.i + 1}A · ${e.tt} ${e.tt === 1 ? 'voto' : 'voti'}`];
+  if (st === 'fatto') {
     const ok = SQ.filter(t => e.pick[t] === v.win);
     return ['fatto', ok.length === 2 ? 'PUNTO A TUTTE E DUE' : ok.length ? 'PUNTO A ' + D.squadre[ok[0]].nome : 'NESSUN PUNTO', 'Vince ' + nome(v.win)];
   }
@@ -978,8 +992,8 @@ function aggiorna() {
   if (S.fase !== 'gioco') return;
   if (disegnata !== S.i) creaRighe();
   const v = V(), c = CAT[S.i], e = esito(S.i), n = c.cand.length, chip = chipHost(v), stretta = n > 5;
-  const pc = (a, b) => b ? Math.round(a * 100 / b) : 0, visti = v.st !== 'attesa';
-  $('#voto').dataset.st = v.st; $('#tab').dataset.st = v.st;
+  const pc = (a, b) => b ? Math.round(a * 100 / b) : 0, visti = true, stato = stDi(S.i);
+  $('#voto').dataset.st = stato; $('#tab').dataset.st = stato;
   $$('#lista .riga').forEach((r, j) => {
     const tag = chip(j), sp = visti && e.pick.p === j + 1, se = visti && e.pick.e === j + 1;
     r.querySelector('.bp').style.width = (e.max ? e.C.p[j] * 100 / e.max : 0) + '%';
@@ -990,7 +1004,7 @@ function aggiorna() {
     const hh = r.querySelector('.hh'); if (hh.dataset.k !== tag) { hh.innerHTML = tag; hh.dataset.k = tag; }
     r.querySelector('.sub').style.display = stretta && (tag || sp || se) ? 'none' : '';
     r.classList.toggle('sp', sp); r.classList.toggle('se', se);
-    r.classList.toggle('vince', v.st === 'fatto' && v.win === j + 1);
+    r.classList.toggle('vince', v.win === j + 1);
   });
   $$('#tlista .tr').forEach((r, j) => {
     SQ.forEach(t => {
@@ -1001,7 +1015,7 @@ function aggiorna() {
     });
     r.querySelector('.targa b').textContent = pc(e.T[j], e.tt) + '%';
     r.classList.toggle('sp', visti && e.pick.p === j + 1); r.classList.toggle('se', visti && e.pick.e === j + 1);
-    r.classList.toggle('vince', v.st === 'fatto' && v.win === j + 1);
+    r.classList.toggle('vince', v.win === j + 1);
   });
   SQ.forEach(t => {                                    // barra singola di ogni chat: 100% diviso tra i candidati
     const el = $(t === 'p' ? '#segP' : '#segE');
@@ -1009,7 +1023,7 @@ function aggiorna() {
     [...el.children].forEach((s, j) => {
       const q = pc(e.C[t][j], e.tot[t]), top = visti && e.pick[t] === j + 1;
       s.style.width = (e.tot[t] ? e.C[t][j] * 100 / e.tot[t] : 0) + '%';
-      s.textContent = top ? `${j + 1} · ${q}%` : q >= 11 ? j + 1 : '';
+      s.textContent = top ? `${LET[j]} · ${q}%` : q >= 11 ? LET[j] : '';
       s.classList.toggle('top', top);
     });
   });
@@ -1084,44 +1098,77 @@ function render() {
 /* ------------------------------------------------------------------ voti */
 let daDisegnare = false;
 function chiedi() { if (!daDisegnare) { daDisegnare = true; requestAnimationFrame(() => { daDisegnare = false; aggiorna(); }); } }
-function vota(t, id, nome, n) {
-  if (S.fase !== 'gioco') return false;
-  const v = V(); if (v.st !== 'aperto' || !(n >= 1 && n <= CAT[S.i].cand.length)) return false;
+function vota(t, id, nome, k, n) {
+  if (S.fase !== 'gioco' || !S.aperto || !(k >= 0 && k < N)) return false;
+  const v = S.c[k]; if (v.win || !(n >= 1 && n <= CAT[k].cand.length)) return false;
   let u = S.ut[id];
   if (!u) u = S.ut[id] = [nome, t]; else if (u[1] !== t) return false;      // si gioca per la chat del primo voto
   u[0] = nome;
   if (v.u[id] && v.u[id][0] === n) return false;
-  v.u[id] = [n, Math.max(0, Math.round((Date.now() - v.t0) / 100) / 10)];
-  const r = $(`#lista .riga[data-n="${n}"]`); if (r) { r.classList.remove('colpo'); void r.offsetWidth; r.classList.add('colpo'); }
-  chiedi(); salvaPigro(); return true;
+  v.u[id] = [n, Math.max(0, Math.round((Date.now() - S.t0) / 100) / 10)];
+  if (k === S.i) {
+    const r = $(`#lista .riga[data-n="${n}"]`); if (r) { r.classList.remove('colpo'); void r.offsetWidth; r.classList.add('colpo'); }
+    chiedi();
+  }
+  salvaPigro(); return true;
 }
 let tAvviso = 0;
 function avviso(t) { const a = $('#avviso'); a.textContent = t; a.classList.add('on'); clearTimeout(tAvviso); tAvviso = setTimeout(() => a.classList.remove('on'), 3200); }
 
 /* ------------------------------------------------------------------ comandi della regia */
-function vai(k) { S.fase = 'gioco'; S.i = lim(k, 0, N - 1); salva(); render(); }
-function avanti() {
-  if (S.fase === 'intro') return vai(S.i);
-  if (V().st === 'aperto') return avviso('PRIMA CHIUDI IL VOTO (SPAZIO)');
-  if (S.i < N - 1) vai(S.i + 1);
+const MINUTI = Math.max(.1, parseFloat(QS.get('minuti')) || 5); let tCambio = Date.now();   // ogni categoria resta in colonna 5 minuti, poi tocca alla successiva
+function vai(k) {
+  if (S.fase === 'intro' && !S.t0) { S.aperto = true; S.t0 = Date.now(); }     // il voto si apre su tutte quando parte il gioco
+  S.fase = 'gioco'; S.i = lim(k, 0, N - 1); tCambio = Date.now(); salva(); render();
 }
+function avanti() { if (S.fase === 'intro') return vai(S.i); vai((S.i + 1) % N); }
 function indietro() {
   if (S.fase === 'intro') return;
-  if (V().st === 'aperto') return avviso('PRIMA CHIUDI IL VOTO (SPAZIO)');
   if (S.i === 0) { S.fase = 'intro'; salva(); render(); } else vai(S.i - 1);
 }
-function spazio() {
-  if (S.fase !== 'gioco') return; const v = V();
-  if (v.st === 'fatto') return avviso('VINCITORE GIÀ SEGNATO: TOGLILO PER RIAPRIRE');
-  if (v.st === 'aperto') v.st = 'chiuso';
-  else { if (v.st === 'attesa') v.t0 = Date.now(); v.st = 'aperto'; }
-  salva(); aggiorna();
+function spazio() {                                    // chiude (o riapre) il voto su tutte le categorie insieme
+  if (S.fase !== 'gioco') return;
+  S.aperto = !S.aperto; tCambio = Date.now(); salva(); render();
+  avviso(S.aperto ? 'VOTO RIAPERTO SU TUTTE LE CATEGORIE' : 'VOTO CHIUSO SU TUTTE: ORA SEGNA I VINCITORI');
 }
-function vincitore(n) {
+function vincitore(n) {                                // il vincitore vero si segna a voto chiuso: da qui partono i punti
   if (S.fase !== 'gioco' || n > CAT[S.i].cand.length) return; const v = V();
-  if (v.win === n) { v.win = null; v.st = 'chiuso'; } else { v.win = n; v.st = 'fatto'; }
+  if (S.aperto) return avviso('PRIMA CHIUDI IL VOTO SU TUTTE (SPAZIO)');
+  v.win = v.win === n ? null : n;
   salva(); render();
 }
+function rotazione() { S.rot = !S.rot; tCambio = Date.now(); salva(); regia(); avviso(S.rot ? `ROTAZIONE ACCESA: ${MINUTI} MINUTI A CATEGORIA` : 'ROTAZIONE SPENTA'); }
+setInterval(() => {
+  if (S.fase !== 'gioco') return;
+  let txt = `${due(S.i + 1)} / ${N}`;
+  if (S.rot && S.aperto) {
+    const resta = MINUTI * 60 - (Date.now() - tCambio) / 1000;
+    if (resta <= 0) { let k = S.i; for (let q = 0; q < N; q++) { k = (k + 1) % N; if (!S.c[k].win) break; } vai(k); return; }
+    txt = `prossima tra ${Math.floor(resta / 60)}:${due(Math.floor(resta % 60))}`;
+  }
+  $('#conta').textContent = txt;
+}, 500);
+/* il menu di regia può uscire dalla pagina e diventare una finestra a parte, da spostare dove si vuole (anche su un altro schermo) */
+function rientra() {
+  if (RG.ownerDocument !== document) stage.insertBefore(document.adoptNode(RG), document.querySelector('#aiuto'));
+  pop = null; regia();
+}
+function finestra() {
+  if (pop && !pop.closed) { pop.close(); rientra(); return; }
+  pop = window.open('', 'pe_regia', 'popup,width=1290,height=290');
+  if (!pop) { avviso('IL BROWSER HA BLOCCATO LA FINESTRA: CONSENTI I POPUP PER QUESTO SITO'); return; }
+  const d = pop.document; d.title = 'REGIA · PATCH × E-JOY'; d.head.innerHTML = ''; d.body.innerHTML = '';
+  document.querySelectorAll('style,link[rel=stylesheet]').forEach(n => { const c = d.importNode(n, true); if (c.tagName === 'LINK') c.href = n.href; d.head.appendChild(c); });
+  d.documentElement.style.cssText = 'overflow:auto;background:#000;height:auto'; d.body.style.cssText = 'overflow:auto;background:#000;height:auto';
+  const w = d.createElement('div'); w.id = 'stage'; w.className = 'mouse fuori'; w.dataset.fase = S.fase; d.body.appendChild(w);
+  RG.classList.remove('mini'); sopra = false; stage.classList.remove('mouse');
+  w.appendChild(d.adoptNode(RG));
+  d.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
+  pop.addEventListener('keydown', tasti); pop.addEventListener('pagehide', () => setTimeout(rientra, 0));
+  regia();
+}
+setInterval(() => { if (pop && pop.closed) rientra(); }, 700);
+addEventListener('beforeunload', () => { if (pop && !pop.closed) pop.close(); });
 function pronostico(id, n) { if (S.fase !== 'gioco') return; const v = V(); if (v.h[id] === n) delete v.h[id]; else v.h[id] = n; salva(); render(); }
 function vista(x) { S.vista = x || VISTE[(VISTE.indexOf(S.vista) + 1) % VISTE.length]; salva(); render(); }
 function layout(x) { S.layout = x || LAYOUT[(LAYOUT.indexOf(S.layout) + 1) % 3]; S.vista = 'voto'; salva(); render(); }
@@ -1141,34 +1188,37 @@ function dueTempi(b, testo, fai) {                    // pulsanti pericolosi: il
   setTimeout(() => { if (b.dataset.sicuro === '1') { b.dataset.sicuro = ''; b.textContent = prima; } }, 3500);
 }
 function regia() {
-  const g = S.fase === 'gioco', v = V(), st = g ? v.st : '';
-  $('#gspazio').textContent = { attesa: 'APRI IL VOTO', aperto: 'CHIUDI IL VOTO', chiuso: 'RIAPRI IL VOTO', fatto: 'VINCITORE SEGNATO' }[st] || 'APRI IL VOTO';
-  $('#gspazio').classList.toggle('acceso', st === 'aperto'); $('#gspazio').disabled = st === 'fatto';
+  const g = S.fase === 'gioco', v = V();
+  $('#gspazio').textContent = S.aperto ? 'CHIUDI VOTO SU TUTTE' : 'RIAPRI VOTO SU TUTTE';
+  $('#gspazio').classList.toggle('acceso', g && S.aperto);
   $('#gnext').textContent = S.fase === 'intro' ? 'INIZIA ▶' : 'AVANTI ▶';
-  $('#gnext').disabled = g && S.i >= N - 1; $('#gback').disabled = S.fase === 'intro';
+  $('#gback').disabled = S.fase === 'intro';
+  $('#grot').classList.toggle('acceso', !!S.rot);
+  $('#gpop').textContent = RG.ownerDocument !== document ? 'RIMETTI' : 'FINESTRA';
+  const w = RG.parentNode; if (w && RG.ownerDocument !== document) w.dataset.fase = S.fase;
   $('#gsalta').value = g ? S.i : '';
   $('#gdemo').classList.toggle('acceso', demo);
   $('#gcolm').disabled = $('#gcolp').disabled = S.layout === 'cornice';
   $('#gbuchi').textContent = 'BUCHI:' + S.buchi.slice(0, 3).toUpperCase();
   $$('#ghost .hr').forEach(r => r.querySelectorAll('button').forEach(b => b.classList.toggle('acceso', g && v.h[r.dataset.h] === +b.dataset.n)));
-  $$('#gwin button').forEach(b => b.classList.toggle('acceso', g && v.win === +b.dataset.n));
+  $$('#gwin button').forEach(b => { b.classList.toggle('acceso', g && v.win === +b.dataset.n); b.disabled = !!S.aperto; });
   $$('#gvista button').forEach(b => b.classList.toggle('acceso', S.vista === b.dataset.v));
   $$('#glayout button').forEach(b => b.classList.toggle('acceso', S.layout === b.dataset.l));
 }
 
 let demo = QS.get('demo') === '1', nDemo = 0;
 setInterval(() => {                                   // voti finti di prova: le due chat hanno tendenze diverse
-  if (!demo || S.fase !== 'gioco' || V().st !== 'aperto') return;
-  const n = CAT[S.i].cand.length;
+  if (!demo || S.fase !== 'gioco' || !S.aperto) return;
   for (let q = 0; q < 2; q++) {
-    const t = Math.random() < .6 ? 'p' : 'e', fav = (S.i * (t === 'p' ? 7 : 3) + (t === 'p' ? 0 : 2 + (S.i % 2))) % n, r = Math.random();
+    const i = Math.random() < .6 ? S.i : Math.floor(Math.random() * N), n = CAT[i].cand.length;
+    const t = Math.random() < .6 ? 'p' : 'e', fav = (i * (t === 'p' ? 7 : 3) + (t === 'p' ? 0 : 2 + (i % 2))) % n, r = Math.random();
     const k = nDemo++ % (t === 'p' ? 420 : 260);
-    vota(t, `demo:${t}:${k}`, (t === 'p' ? 'patcher_' : 'condomino_') + k, (r < .42 ? fav : Math.floor(Math.random() * n)) + 1);
+    vota(t, `demo:${t}:${k}`, (t === 'p' ? 'patcher_' : 'condomino_') + k, i, (r < .42 ? fav : Math.floor(Math.random() * n)) + 1);
   }
 }, 90);
 
 $('#gsalta').innerHTML = '<option value="" disabled>SALTA A UNA CATEGORIA...</option>' + CAT.map((c, k) => `<option value="${k}">${due(k + 1)} ${c.it.toUpperCase()}</option>`).join('');
-$('#gsalta').onchange = e => { const k = +e.target.value; e.target.blur(); if (S.fase === 'gioco' && V().st === 'aperto') { avviso('PRIMA CHIUDI IL VOTO (SPAZIO)'); regia(); return; } vai(k); };
+$('#gsalta').onchange = e => { const k = +e.target.value; e.target.blur(); vai(k); };
 $('#gback').onclick = indietro; $('#gnext').onclick = avanti; $('#gspazio').onclick = spazio;
 $('#ghost').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pronostico(b.parentNode.dataset.h, +b.dataset.n); });
 $('#gwin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) vincitore(+b.dataset.n); });
@@ -1179,9 +1229,10 @@ $('#gbuchi').onclick = buchi; $('#gdemo').onclick = () => { demo = !demo; regia(
 function riduci() { const m = $('#regia').classList.toggle('mini'); $('#gmin').textContent = m ? '+' : '–'; try { localStorage.setItem(KEY + '_mini', m ? '1' : ''); } catch (e) {} }
 try { if (localStorage.getItem(KEY + '_mini') === '1') riduci(); } catch (e) {}
 $('#gmin').onclick = riduci;
+$('#grot').onclick = rotazione; $('#gpop').onclick = finestra;
 $('#gfs').onclick = schermoIntero; $('#ghelp').onclick = () => aiuto();
 $('#bchiudi').onclick = () => aiuto(false);
-$('#bazzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { S = nuovo(); disegnata = -1; salva(); aiuto(false); render(); });
+$('#bazzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { const tieni = { vista: S.vista, layout: S.layout, buchi: S.buchi }; S = Object.assign(nuovo(), tieni); disegnata = -1; salva(); aiuto(false); render(); });
 $('#bazzcat').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { S.c[S.i] = vuota(); disegnata = -1; salva(); aiuto(false); render(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
 
@@ -1209,7 +1260,7 @@ $('#regia').addEventListener('mouseleave', () => { sopra = false; nascondi(); })
   mn.addEventListener('dblclick', e => { if (e.target.closest('button')) return; pos = metti(PRIMA); try { localStorage.removeItem(KP); } catch (e) {} });
 })();
 
-addEventListener('keydown', e => {
+const tasti = e => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') collega(); return; }
   if (e.target.tagName === 'SELECT') return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1225,17 +1276,20 @@ addEventListener('keydown', e => {
   else if (k === '+' || cod === 'NumpadAdd') zoomCol(1);
   else if (k === '-' || cod === 'NumpadSubtract') zoomCol(-1);
   else if (k === 'b') buchi();
+  else if (k === 'r') rotazione();
+  else if (k === 'p') finestra();
   else if (k === 'm') { riduci(); stage.classList.add('mouse'); nascondi(); }
   else if (k === 'f') schermoIntero();
   else if (k === 'd') { demo = !demo; regia(); avviso(demo ? 'DEMO ACCESA: VOTI FINTI' : 'DEMO SPENTA'); }
   else if (/^(Digit|Numpad)[1-9]$/.test(cod)) {      // il vincitore da tastiera vale solo a voto aperto o chiuso: niente tocchi per sbaglio
-    if (S.fase === 'gioco' && V().st === 'attesa') avviso('VOTO MAI APERTO: SEGNA IL VINCITORE DAL MENU REGIA'); else vincitore(+cod.slice(-1));
+    vincitore(+cod.slice(-1));
   }
-});
+};
+addEventListener('keydown', tasti);
 
 /* ------------------------------------------------------------------ chat Twitch (sola lettura, anonima: non serve accedere) */
 const chat = { ws: null, can: { p: '', e: '' }, ok: { p: false, e: false }, tent: 0, timer: 0 };
-const RE_VOTO = /^!?([1-9])$/;                         // il messaggio dev'essere solo il numero: «3» (va bene anche «!3»)
+const RE_VOTO = /^!?\s*(\d{1,2})\s*([a-i])$/i;        // «7B» = categoria 7, candidato B (vanno bene anche «7 b» e «!7b»)
 const BOT = new Set(D.bot || []);
 const pulisci = c => (c || '').trim().toLowerCase().replace(/^.*twitch\.tv\//, '').replace(/^#/, '').replace(/[^a-z0-9_]/g, '');
 function statoChat() {
@@ -1270,7 +1324,7 @@ function collega(p, e) {
         const tag = m[1] || '', stanza = (tag.match(/(?:^|;)room-id=([0-9]+)/) || [])[1], origine = (tag.match(/(?:^|;)source-room-id=([0-9]+)/) || [])[1];
         if (origine && stanza && origine !== stanza) continue;      // chat condivisa: è la copia di un messaggio scritto nell'altro canale, vale solo l'originale
         const uid = (tag.match(/(?:^|;)user-id=(\d+)/) || [])[1], dn = (tag.match(/(?:^|;)display-name=([^;]*)/) || [])[1];
-        vota(t, 'tw:' + (uid || m[2]), dn || m[2], +c[1]);
+        vota(t, 'tw:' + (uid || m[2]), dn || m[2], +c[1] - 1, c[2].toLowerCase().charCodeAt(0) - 96);
         continue;
       }
       const r = l.match(/ (?:ROOMSTATE|366 \S+) #(\S+)/) || l.match(/ JOIN #(\S+)/);
