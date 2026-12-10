@@ -421,6 +421,7 @@ section{position:absolute;inset:0;display:none}
       <p class="stati"><span id="saP" class="stato-chat"><i class="dot"></i><b></b></span><span id="saE" class="stato-chat"><i class="dot"></i><b></b></span></p>
       <div class="gr">
         <button id="bazzcat">AZZERA QUESTA CATEGORIA</button>
+        <button id="btoglidemo">TOGLI VOTI DEMO</button>
         <button id="bazzera">AZZERA TUTTO</button>
         <button id="bchiudi" class="largo">CHIUDI</button>
       </div>
@@ -1185,6 +1186,7 @@ function schermoIntero() {
 function aiuto(on) {
   const a = $('#aiuto'); a.classList.toggle('on', on == null ? !a.classList.contains('on') : on);
   for (const b of [$('#bazzera'), $('#bazzcat')]) b.dataset.sicuro = '';
+  $('#btoglidemo').dataset.sicuro = ''; $('#btoglidemo').textContent = `TOGLI VOTI DEMO (${contaDemo()})`;
   $('#bazzera').textContent = 'AZZERA TUTTO'; $('#bazzcat').textContent = 'AZZERA QUESTA CATEGORIA';
 }
 function dueTempi(b, testo, fai) {                    // pulsanti pericolosi: il primo clic chiede conferma
@@ -1238,6 +1240,10 @@ $('#gmin').onclick = riduci;
 $('#grot').onclick = rotazione; $('#gtm').onclick = () => tempo(-1); $('#gtp').onclick = () => tempo(1); $('#gpop').onclick = finestra;
 $('#gfs').onclick = schermoIntero; $('#ghelp').onclick = () => aiuto();
 $('#bchiudi').onclick = () => aiuto(false);
+const eDemo = id => id.startsWith('demo:');
+function contaDemo() { let n = 0; S.c.forEach(v => { for (const id in v.u) if (eDemo(id)) n++; }); return n; }
+function togliDemo() { let n = 0; S.c.forEach(v => { for (const id in v.u) if (eDemo(id)) { delete v.u[id]; n++; } }); for (const id in S.ut) if (eDemo(id)) delete S.ut[id]; demo = false; disegnata = -1; salva(); aiuto(false); render(); regia(); avviso(`TOLTI ${n} VOTI DEMO · DEMO SPENTA`); }
+$('#btoglidemo').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', togliDemo);
 $('#bazzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { const tieni = { vista: S.vista, layout: S.layout, buchi: S.buchi }; S = Object.assign(nuovo(), tieni); disegnata = -1; salva(); aiuto(false); render(); });
 $('#bazzcat').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => { S.c[S.i] = vuota(); disegnata = -1; salva(); aiuto(false); render(); });
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });
@@ -1348,7 +1354,7 @@ $('#bcollega').onclick = () => collega();
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { disegnata = -1; render(); });
 render();
 collega(QS.get('patch') || D.squadre.p.canale, QS.get('ejoy') || D.squadre.e.canale);
-window.PEtga = { irc: t => chat.ws && chat.ws.onmessage({ data: t }), vota, stato: () => S, esito: () => esito(S.i), conti };      // per le prove dalla console
+window.PEtga = { contaDemo, irc: t => chat.ws && chat.ws.onmessage({ data: t }), vota, stato: () => S, esito: () => esito(S.i), conti };      // per le prove dalla console
 })();
 
 </script>
