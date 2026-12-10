@@ -60,10 +60,14 @@ section{position:absolute;inset:0;display:none}
 #intro .lp{position:absolute;right:calc(50% + 150px);top:20px;width:620px}
 #intro .le{position:absolute;left:calc(50% + 150px);top:22px;width:620px;filter:drop-shadow(8px 8px 0 var(--blu2))}
 #intro .x{position:absolute;left:50%;top:10px;width:190px;transform:translateX(-50%) rotate(-8deg);filter:invert(1)}
-#intro h1{position:absolute;left:0;right:0;top:590px;font:800 92px "Archivo";font-stretch:125%;letter-spacing:2px}
-#intro .riga-intro{position:absolute;left:0;right:0;top:720px;font:600 30px "Archivo";color:#e9e9ee}
-#intro .stati{position:absolute;left:0;right:0;top:830px}
-#intro .premi{position:absolute;left:0;right:0;top:960px;font:400 16px "PressStart";color:var(--ghiaccio);animation:batti 1.6s steps(2) infinite}
+#intro h1{position:absolute;left:0;right:0;top:560px;font:800 92px "Archivo";font-stretch:125%;letter-spacing:2px}
+#intro .passi{position:absolute;left:110px;right:110px;top:700px;height:190px;display:flex;gap:22px;text-align:left}
+#intro .passo{flex:1;background:var(--piastra);padding:20px 24px;box-shadow:inset 0 0 0 3px #fff}
+#intro .passo.p{box-shadow:inset 0 0 0 5px var(--ar)} #intro .passo.e{box-shadow:inset 0 0 0 5px var(--blu),inset 0 0 0 8px #fff}
+#intro .passo b{display:block;font:400 22px "PressStart";margin-bottom:14px}
+#intro .passo span{display:block;font:600 25px/1.25 "Archivo";color:#f1f1f4}
+#intro .stati{position:absolute;left:0;right:0;top:925px}
+#intro .premi{position:absolute;left:0;right:0;top:1000px;font:400 16px "PressStart";color:var(--ghiaccio);animation:batti 1.6s steps(2) infinite}
 
 /* ---------------------------------------------------------------- voto: cornice con i buchi per feed e webcam */
 #cornice{position:absolute;left:0;top:0;width:1280px;height:1080px}
@@ -191,7 +195,7 @@ section{position:absolute;inset:0;display:none}
 #tpiede[data-st=spaccati] b{text-shadow:3px 3px 0 #000}
 #tpiede[data-st=fatto]{background:#000;color:#fff;box-shadow:inset 0 0 0 4px #fff,8px 8px 0 #000}
 
-.clista{position:absolute;top:196px;width:880px;height:860px}
+.clista{position:absolute;top:196px;width:880px;height:690px}
 .clista.p{left:44px} .clista.e{right:44px}
 .cr{height:60px;margin-bottom:8px;background:var(--piastra);display:flex;align-items:center}
 .cr em{flex:none;width:76px;align-self:stretch;display:flex;align-items:center;justify-content:center;font:400 22px "PressStart";font-style:normal}
@@ -202,6 +206,15 @@ section{position:absolute;inset:0;display:none}
 .cr.host{box-shadow:inset 0 0 0 4px #fff}
 .cr.host span::after{content:"HOST";font:400 11px "PressStart";margin-left:14px;padding:5px 7px 3px;background:#fff;color:#000;vertical-align:4px}
 .cr.stacco{margin-top:20px}
+#cH{position:absolute;left:44px;right:44px;top:900px;height:150px;display:flex;gap:16px;align-items:stretch;background:rgba(0,0,0,.6);padding:14px;box-shadow:inset 0 0 0 4px #fff}
+#cH h2{flex:none;width:150px;display:flex;align-items:center;justify-content:center;font:400 26px "PressStart";background:#fff;color:#000}
+.ch{flex:1;min-width:0;display:flex;align-items:center;background:var(--piastra)}
+.ch em{flex:none;width:70px;align-self:stretch;display:flex;align-items:center;justify-content:center;font:400 28px "PressStart";font-style:normal}
+.ch.p em{background:var(--ar);color:#000} .ch.e em{background:var(--blu);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.ch span{flex:1;min-width:0;padding:0 18px;white-space:nowrap}
+.ch.p span{font:400 50px "Outer";color:var(--ar)} .ch.e span{font:400 34px "Daydream";color:#fff;text-shadow:3px 3px 0 var(--blu)}
+.ch small{flex:none;font:400 11px "PressStart";color:var(--verde);margin-right:12px}
+.ch b{flex:none;width:80px;text-align:right;padding-right:18px;font:800 54px "Archivo"}
 .cvuota{font:600 28px "Archivo";color:#d5d5dc;padding:30px 4px}
 
 /* ---------------------------------------------------------------- avviso, menu della regia, comandi */
@@ -263,7 +276,11 @@ section{position:absolute;inset:0;display:none}
       <img class="le" src="data:image/png;base64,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" alt="E-JOY">
     </div>
     <h1>LA SFIDA DELLE CHAT</h1>
-    <p class="riga-intro">vota in chat scrivendo il numero · un punto alla chat che indovina</p>
+    <div class="passi">
+      <div class="passo p"><b>1 · PUNTA</b><span>Apri il Pronostico nella chat del tuo canale e punta i punti canale su Team Patch o Team E-Joy.</span></div>
+      <div class="passo"><b>2 · VOTA</b><span>A ogni categoria scrivi in chat solo il numero del candidato, per esempio 3. Puoi cambiarlo finché il voto è aperto.</span></div>
+      <div class="passo e"><b>3 · VINCI</b><span>Un punto alla chat che indovina il vincitore. A fine serata il Pronostico paga chi ha puntato sulla squadra davanti.</span></div>
+    </div>
     <p class="stati"><span id="siP" class="stato-chat"><i class="dot"></i><b></b></span><span id="siE" class="stato-chat"><i class="dot"></i><b></b></span></p>
     <p class="premi">FRECCIA DESTRA PER INIZIARE · H = COMANDI</p>
   </section>
@@ -312,6 +329,7 @@ section{position:absolute;inset:0;display:none}
     </header>
     <div id="cP" class="clista p"></div>
     <div id="cE" class="clista e"></div>
+    <div id="cH"></div>
   </section>
 
   <div id="avviso"></div>
@@ -851,6 +869,7 @@ function esito(k) {
     if (!C[t] || !(x[0] >= 1 && x[0] <= n)) continue;
     C[t][x[0] - 1]++; if (x[1] > U[t][x[0] - 1]) U[t][x[0] - 1] = x[1];
   }
+  HOST.forEach(h => { const x = v.h[h.id]; if (x >= 1 && x <= n) C[h.t][x - 1]++; });      // il pronostico di ogni host vale un voto nella sua chat
   const T = C.p.map((a, j) => a + C.e[j]), tot = { p: somma(C.p), e: somma(C.e) }, pick = {};
   SQ.forEach(t => {
     let b = -1;
@@ -861,7 +880,7 @@ function esito(k) {
 }
 /* punti delle due chat e classifica individuale (spettatori e host insieme) su tutte le categorie con vincitore */
 function conti() {
-  const sq = { p: 0, e: 0 }, G = {}; let fatte = 0;
+  const sq = { p: 0, e: 0 }, G = {}, GH = {}; let fatte = 0;
   const riga = (id, nome, t, host) => G[id] || (G[id] = { id, nome, t, host, pt: 0, goty: 0, tm: host ? 1e9 : 0 });
   CAT.forEach((c, k) => {
     const v = S.c[k]; if (v.st !== 'fatto' || !v.win) return;
@@ -873,10 +892,11 @@ function conti() {
       const r = riga(id, u[0], u[1], false); r.tm += v.u[id][1];
       if (v.u[id][0] === v.win) { r.pt++; if (g) r.goty = 1; }
     }
-    HOST.forEach(h => { if (v.h[h.id] == null) return; const r = riga('h:' + h.id, h.nome, h.t, true); if (v.h[h.id] === v.win) { r.pt++; if (g) r.goty = 1; } });
+    HOST.forEach(h => { if (v.h[h.id] == null) return; const r = GH[h.id] || (GH[h.id] = { id: h.id, nome: h.nome, t: h.t, host: true, pt: 0, goty: 0, n: 0 }); r.n++; if (v.h[h.id] === v.win) { r.pt++; if (g) r.goty = 1; } });
   });
   const cl = Object.values(G).sort((a, b) => b.pt - a.pt || b.goty - a.goty || a.tm - b.tm || a.nome.localeCompare(b.nome));
-  return { sq, cl, fatte };
+  const host = HOST.map(h => GH[h.id] || { id: h.id, nome: h.nome, t: h.t, host: true, pt: 0, goty: 0, n: 0 }).sort((a, b) => b.pt - a.pt || b.goty - a.goty);
+  return { sq, cl, host, fatte };
 }
 
 /* ------------------------------------------------------------------ disegno */
@@ -990,13 +1010,14 @@ function renderClassifica() {
   SQ.forEach(t => {
     const tutti = k.cl.filter(r => r.t === t), el = $(t === 'p' ? '#cP' : '#cE');
     const riga = (r, pos, extra) => `<div class="cr${r.host ? ' host' : ''}${extra || ''}"><em>${pos}</em><span></span>${r.goty ? '<small>GOTY</small>' : ''}<b>${r.pt}</b></div>`;
-    const primi = tutti.slice(0, 10), fuori = tutti.map((r, i) => [r, i + 1]).filter(([r, p]) => r.host && p > 10);
-    const mostrati = primi.concat(fuori.map(x => x[0]));
-    el.innerHTML = mostrati.length ? primi.map((r, i) => riga(r, i + 1)).join('') + fuori.map(([r, p], i) => riga(r, p, i ? '' : ' stacco')).join('')
+    const mostrati = tutti.slice(0, 10);
+    el.innerHTML = mostrati.length ? mostrati.map((r, i) => riga(r, i + 1)).join('')
       : '<div class="cvuota">Ancora nessun pronostico andato a segno.</div>';
     el.querySelectorAll('.cr span').forEach((s, i) => { s.textContent = mostrati[i].nome; });
   });
-  const gioc = k.cl.filter(r => !r.host).length;
+  let pos = 0;                                         // classifica a parte dei quattro host, tutti insieme
+  $('#cH').innerHTML = '<h2>HOST</h2>' + k.host.map((r, i) => { if (!i || r.pt !== k.host[i - 1].pt || r.goty !== k.host[i - 1].goty) pos = i + 1; return `<div class="ch ${r.t}"><em>${pos}</em><span>${r.nome}</span>${r.goty ? '<small>GOTY</small>' : ''}<b>${r.pt}</b></div>`; }).join('');
+  const gioc = k.cl.length;
   $('#cSotto').textContent = `${gioc} ${gioc === 1 ? 'giocatore' : 'giocatori'} · ${k.fatte} / ${N} categorie assegnate`;
 }
 /* la colonna, quando è da sola (COLONNA o SOPRA), si trascina e si ridimensiona; resta sempre tutta dentro il 1920x1080 */
@@ -1218,7 +1239,9 @@ function collega(p, e) {
       if (m) {
         const c = m[4].trim().match(RE_VOTO); if (!c || BOT.has(m[2])) continue;
         const t = m[3] === chat.can.p ? 'p' : m[3] === chat.can.e ? 'e' : null; if (!t) continue;
-        const tag = m[1] || '', uid = (tag.match(/(?:^|;)user-id=(\d+)/) || [])[1], dn = (tag.match(/(?:^|;)display-name=([^;]*)/) || [])[1];
+        const tag = m[1] || '', stanza = (tag.match(/(?:^|;)room-id=([0-9]+)/) || [])[1], origine = (tag.match(/(?:^|;)source-room-id=([0-9]+)/) || [])[1];
+        if (origine && stanza && origine !== stanza) continue;      // chat condivisa: è la copia di un messaggio scritto nell'altro canale, vale solo l'originale
+        const uid = (tag.match(/(?:^|;)user-id=(\d+)/) || [])[1], dn = (tag.match(/(?:^|;)display-name=([^;]*)/) || [])[1];
         vota(t, 'tw:' + (uid || m[2]), dn || m[2], +c[1]);
         continue;
       }
@@ -1236,7 +1259,7 @@ $('#bcollega').onclick = () => collega();
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { disegnata = -1; render(); });
 render();
 collega(QS.get('patch') || D.squadre.p.canale, QS.get('ejoy') || D.squadre.e.canale);
-window.PEtga = { vota, stato: () => S, esito: () => esito(S.i), conti };      // per le prove dalla console
+window.PEtga = { irc: t => chat.ws && chat.ws.onmessage({ data: t }), vota, stato: () => S, esito: () => esito(S.i), conti };      // per le prove dalla console
 })();
 
 </script>
