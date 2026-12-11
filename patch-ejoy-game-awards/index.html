@@ -283,6 +283,8 @@ section{position:absolute;inset:0;display:none}
 #aiuto .stato-chat{font-size:12px}
 #aiuto .gr button{height:50px;font-size:12px}
 
+#gen .cr.host.tp{box-shadow:inset 0 0 0 4px #fff,inset 10px 0 0 var(--ar)} #gen .cr.host.te{box-shadow:inset 0 0 0 4px #fff,inset 10px 0 0 var(--blu)}
+
 </style>
 </head>
 <body>
@@ -939,6 +941,7 @@ function conti() {
     }
     HOST.forEach(h => { if (v.h[h.id] == null) return; const r = GH[h.id] || (GH[h.id] = { id: h.id, nome: h.nome, t: h.t, host: true, pt: 0, goty: 0, n: 0 }); r.n++; if (v.h[h.id] === v.win) { r.pt++; if (g) r.goty = 1; } });
   });
+  Object.values(GH).forEach(h => { G['host:' + h.id] = { id: 'host:' + h.id, nome: h.nome, t: h.t, host: true, pt: h.pt, goty: h.goty, tm: 1e9 }; });      // gli host stanno anche nella classifica dei singoli
   const cl = Object.values(G).sort((a, b) => b.pt - a.pt || b.goty - a.goty || a.tm - b.tm || a.nome.localeCompare(b.nome));
   const host = HOST.map(h => GH[h.id] || { id: h.id, nome: h.nome, t: h.t, host: true, pt: 0, goty: 0, n: 0 }).sort((a, b) => b.pt - a.pt || b.goty - a.goty);
   return { sq, cl, host, fatte };
@@ -1101,7 +1104,7 @@ function renderGenerale() {                           // classifica personale co
   const k = punteggi(), top = k.cl.slice(0, 20);
   [['#gA', 0], ['#gB', 10]].forEach(([id, da]) => {
     const el = $(id), pezzi = top.slice(da, da + 10);
-    el.innerHTML = pezzi.map((r, i) => `<div class="cr t${r.t}"><em>${da + i + 1}</em><span></span>${r.goty ? '<small>GOTY</small>' : ''}<b>${r.pt}</b></div>`).join('') || (da ? '' : '<div class="cvuota">Ancora nessun pronostico andato a segno.</div>');
+    el.innerHTML = pezzi.map((r, i) => `<div class="cr t${r.t}${r.host ? ' host' : ''}"><em>${da + i + 1}</em><span></span>${r.goty ? '<small>GOTY</small>' : ''}<b>${r.pt}</b></div>`).join('') || (da ? '' : '<div class="cvuota">Ancora nessun pronostico andato a segno.</div>');
     el.querySelectorAll('.cr span').forEach((s, i) => { s.textContent = pezzi[i].nome; });
   });
   $('#gSotto').textContent = `Patch ed E-Joy insieme · ${k.cl.length} ${k.cl.length === 1 ? 'giocatore' : 'giocatori'} · ${k.fatte} / ${N} categorie assegnate`;
@@ -1120,7 +1123,7 @@ function vota(t, id, nome, k, n) {
   if (S.fase !== 'gioco' || !S.aperto || !(k >= 0 && k < N)) return false;
   const v = S.c[k]; if (v.win || !(n >= 1 && n <= CAT[k].cand.length)) return false;
   let u = S.ut[id];
-  if (!u) u = S.ut[id] = [nome, t]; else if (u[1] !== t) return false;      // si gioca per la chat del primo voto
+  if (!u) u = S.ut[id] = [nome, t];                    // si gioca per la chat del primo voto: chi poi scrive nell'altra chat vota lo stesso, sempre per la sua squadra
   u[0] = nome;
   if (v.u[id] && v.u[id][0] === n) return false;
   v.u[id] = [n, Math.max(0, Math.round((Date.now() - S.t0) / 100) / 10)];
@@ -1322,6 +1325,14 @@ addEventListener('keydown', tasti);
 
 /* ------------------------------------------------------------------ chat Twitch (sola lettura, anonima: non serve accedere) */
 const chat = { ws: null, can: { p: '', e: '' }, ok: { p: false, e: false }, tent: 0, timer: 0 };
+/* un messaggio vale se contiene solo voti: «7B», «7 b», «!7b», anche più di uno («1A 2B, 3C»). Si tolgono i caratteri invisibili che
+   alcune app di chat aggiungono ai messaggi ripetuti, il /me, la menzione iniziale di una risposta e la punteggiatura */
+function leggiVoti(txt) {
+  let s = String(txt).replace(/^\u0001ACTION /, '').replace(/\u0001/g, '').replace(/[\u{E0000}-\u{E007F}\u200B-\u200F\u2060-\u2064\uFEFF\u034F\u00AD]/gu, '').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^(@\S+ )+/, '');
+  const out = []; const resto = s.replace(/!?(\d{1,2}) ?([a-i])(?![a-z0-9])/gi, (_, k, n) => { out.push([+k - 1, n.toLowerCase().charCodeAt(0) - 96]); return ' '; });
+  return out.length && out.length <= 31 && !/[^\s.,;:!?()\-\/]/.test(resto) ? out : null;
+}
 const RE_VOTO = /^!?\s*(\d{1,2})\s*([a-i])$/i;        // «7B» = categoria 7, candidato B (vanno bene anche «7 b» e «!7b»)
 const BOT = new Set(D.bot || []);
 const pulisci = c => (c || '').trim().toLowerCase().replace(/^.*twitch\.tv\//, '').replace(/^#/, '').replace(/[^a-z0-9_]/g, '');
@@ -1352,12 +1363,12 @@ function collega(p, e) {
       if (l.startsWith('PING')) { ws.send('PONG :tmi.twitch.tv'); continue; }
       const m = l.match(/^(?:@(\S+) )?:([^!\s]+)!\S+ PRIVMSG #(\S+) :(.*)$/);
       if (m) {
-        const c = m[4].trim().match(RE_VOTO); if (!c || BOT.has(m[2])) continue;
+        const c = leggiVoti(m[4]); if (!c || BOT.has(m[2])) continue;
         const t = m[3] === chat.can.p ? 'p' : m[3] === chat.can.e ? 'e' : null; if (!t) continue;
         const tag = m[1] || '', stanza = (tag.match(/(?:^|;)room-id=([0-9]+)/) || [])[1], origine = (tag.match(/(?:^|;)source-room-id=([0-9]+)/) || [])[1];
         if (origine && stanza && origine !== stanza) continue;      // chat condivisa: è la copia di un messaggio scritto nell'altro canale, vale solo l'originale
         const uid = (tag.match(/(?:^|;)user-id=(\d+)/) || [])[1], dn = (tag.match(/(?:^|;)display-name=([^;]*)/) || [])[1];
-        vota(t, 'tw:' + (uid || m[2]), dn || m[2], +c[1] - 1, c[2].toLowerCase().charCodeAt(0) - 96);
+        c.forEach(x => vota(t, 'tw:' + (uid || m[2]), dn || m[2], x[0], x[1]));
         continue;
       }
       const r = l.match(/ (?:ROOMSTATE|366 \S+) #(\S+)/) || l.match(/ JOIN #(\S+)/);
@@ -1374,7 +1385,7 @@ $('#bcollega').onclick = () => collega();
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => { disegnata = -1; render(); });
 render();
 collega(QS.get('patch') || D.squadre.p.canale, QS.get('ejoy') || D.squadre.e.canale);
-window.PEtga = { contaDemo, irc: t => chat.ws && chat.ws.onmessage({ data: t }), vota, stato: () => S, esito: () => esito(S.i), conti };      // per le prove dalla console
+window.PEtga = { leggiVoti, contaDemo, irc: t => chat.ws && chat.ws.onmessage({ data: t }), vota, stato: () => S, esito: () => esito(S.i), conti };      // per le prove dalla console
 })();
 
 </script>
