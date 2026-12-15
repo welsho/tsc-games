@@ -1,0 +1,137 @@
+@font-face{font-family:"SportHeadline";src:url("assets/SportHeadline-ExtraBold.otf") format("opentype");font-display:block}
+/* =====================================================================================
+   TSC GAMES · IL QUINTETTO (di TSC e della community) e sito di voto
+   Brand TSC: pelle nera con le linee arancio, beige, arancio e verde lime.
+   Le pagine del quintetto sono una grafica 1920×1080 (in verticale 1080×1920) scalata a schermo.
+   ===================================================================================== */
+:root{--arancio:#E8781E;--beige:#D4C0A6;--lime:#B5F23D;--font:"SportHeadline",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;color:var(--beige);font-family:var(--font)}
+a{color:inherit}
+.tsc{color:var(--beige);-webkit-text-stroke:var(--st,12px) #000;paint-order:stroke fill;text-shadow:var(--sh,7px) var(--sh,7px) 0 var(--arancio);line-height:1}
+.lime{color:var(--lime);-webkit-text-stroke:var(--st,8px) #000;paint-order:stroke fill;line-height:1}
+.marchio{display:inline-block;background:var(--arancio);color:#000;border:5px solid #000;border-radius:16px;font-size:30px;line-height:1;padding:11px 20px 4px;box-shadow:5px 5px 0 #000;transform:rotate(-2deg)}
+.rit{position:relative;flex:none;overflow:hidden}
+.rit img{position:absolute;max-width:none;--c:var(--arancio);filter:drop-shadow(4px 0 0 var(--c)) drop-shadow(-4px 0 0 var(--c)) drop-shadow(0 -4px 0 var(--c))}
+.rit.manca img{height:78%;left:50%;top:14%;transform:translateX(-50%);filter:grayscale(1) drop-shadow(5px 5px 0 #000);opacity:.55}
+
+/* ---------------------------------------------------------------- la grafica */
+#cornice{position:relative;overflow:hidden;margin:0 auto}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#111 url("assets/pattern/nero-linee-arancio.jpg") center/cover}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.2),rgba(0,0,0,.6))}
+#stage>*{position:absolute}
+.logo{left:34px;top:16px;width:200px;height:134px;object-fit:contain;filter:drop-shadow(5px 5px 0 rgba(0,0,0,.6))}
+.testa{left:250px;right:30px;top:22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.testa .riga{display:flex;align-items:center;gap:22px}
+.testa h1{margin:0;font-weight:normal;font-size:92px;padding:12px 0 0 6px;white-space:nowrap}
+.testa .sotto{font-size:36px;padding-left:8px;white-space:nowrap}
+/* mezzo campo disegnato: canestro in alto, come una lavagna tattica */
+.campo{left:40px;top:176px;width:1320px;height:884px;border:6px solid var(--beige);border-radius:22px;background:rgba(0,0,0,.5);overflow:hidden}
+.campo::before{content:"";position:absolute;left:50%;top:-6px;width:430px;height:400px;margin-left:-215px;border:6px solid rgba(212,192,166,.4);border-top:0}
+.campo::after{content:"";position:absolute;left:50%;top:230px;width:330px;height:330px;margin-left:-165px;border:6px solid rgba(212,192,166,.4);border-radius:50%}
+.posto{width:340px;height:420px;display:flex;flex-direction:column;align-items:center}
+.posto .ruolo{position:absolute;left:0;top:0;z-index:2;background:var(--lime);color:#000;border:4px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;font-size:26px;line-height:1;padding:9px 14px 3px;transform:rotate(-4deg);white-space:nowrap}
+.posto .rit{margin-top:14px;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.posto .targa{position:relative;z-index:1;margin-top:-34px;width:330px;background:var(--beige);color:#000;border:5px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000;text-align:center;line-height:1;white-space:nowrap;overflow:hidden;font-size:40px;padding:13px 10px 5px}
+.posto .riga{margin-top:10px;font-size:22px;line-height:1;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;white-space:nowrap}
+.posto .prov{margin-top:6px;background:#000;color:var(--arancio);border:3px solid var(--arancio);border-radius:9px;font-size:17px;line-height:1;padding:6px 9px 2px}
+.posto.vuoto .targa{background:#000;color:var(--beige);border-color:var(--beige);border-style:dashed;box-shadow:none;font-size:28px;padding:15px 10px 8px}
+.posto.vuoto .ruolo{background:var(--beige)}
+.posto.ok{animation:entra .6s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes entra{0%{transform:translateY(50px) scale(.8);opacity:0}}
+.posto[data-r=alagrande]{left:110px;top:188px}.posto[data-r=centro]{left:530px;top:188px}.posto[data-r=alapiccola]{left:950px;top:188px}
+.posto[data-r=play]{left:320px;top:626px}.posto[data-r=guardia]{left:740px;top:626px}
+/* panchina */
+.panca{left:1390px;top:176px;width:500px;height:884px;border:6px solid var(--arancio);border-radius:22px;background:rgba(0,0,0,.72)}
+.pancat{left:1390px;top:156px;width:500px;text-align:center;z-index:2}
+.pancat span{display:inline-block;background:var(--arancio);color:#000;border:5px solid #000;border-radius:14px;box-shadow:5px 5px 0 #000;font-size:34px;line-height:1;padding:11px 22px 4px}
+.posto[data-r=sesto]{left:1470px;top:218px}.posto[data-r=allenatore]{left:1470px;top:640px}
+.piede{right:40px;top:1034px;font-size:20px;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;z-index:3}
+
+/* in verticale (telefono): 1080×1920 */
+#stage.vert{width:1080px;height:1920px}
+.vert .logo{left:50%;margin-left:-110px;top:14px;width:220px;height:146px}
+.vert .testa{left:0;right:0;top:170px;align-items:center}
+.vert .testa .riga{flex-direction:column;gap:2px}
+.vert .testa h1{font-size:74px}
+.vert .testa .sotto{font-size:30px}
+.vert .campo{left:20px;top:400px;width:1040px;height:900px}
+.vert .campo::before{width:360px;height:380px;margin-left:-180px}
+.vert .campo::after{top:210px}
+.vert .posto[data-r=alagrande]{left:30px;top:414px}.vert .posto[data-r=centro]{left:370px;top:414px}.vert .posto[data-r=alapiccola]{left:710px;top:414px}
+.vert .posto[data-r=play]{left:190px;top:860px}.vert .posto[data-r=guardia]{left:550px;top:860px}
+.vert .panca{left:20px;top:1350px;width:1040px;height:540px}
+.vert .pancat{left:20px;top:1326px;width:1040px}
+.vert .posto[data-r=sesto]{left:170px;top:1400px}.vert .posto[data-r=allenatore]{left:570px;top:1400px}
+.vert .piede{display:none}
+
+/* ---------------------------------------------------------------- parti del sito pubblico (non in OBS) */
+.obs #sotto,.obs #tscvideo{display:none}
+body.obs{overflow:hidden}
+#sotto{max-width:1100px;margin:0 auto;padding:26px 18px 120px;text-align:center}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.nav a,.btn{display:inline-block;background:var(--beige);color:#000;text-decoration:none;border:4px solid #000;border-radius:12px;box-shadow:5px 5px 0 var(--arancio);font-family:var(--font);font-size:24px;line-height:1;padding:13px 18px 7px;cursor:pointer}
+.nav a.qui{background:var(--lime)}
+.nav a:hover,.btn:hover{background:#fff}
+.nota{font:16px/1.5 Arial,sans-serif;color:#cfc6b8;margin:20px auto 0;max-width:720px}
+.social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.social a{background:#000;color:var(--beige);border:3px solid var(--beige);border-radius:10px;text-decoration:none;font-size:19px;line-height:1;padding:10px 14px 5px}
+.social a:hover{border-color:var(--lime);color:var(--lime)}
+#tscvideo{position:fixed;right:12px;bottom:12px;z-index:50;width:340px;max-width:calc(100vw - 24px);background:#000;border:4px solid var(--beige);border-radius:12px;box-shadow:5px 5px 0 var(--arancio);overflow:hidden}
+#tscvideo .vt{display:flex;align-items:center;gap:8px;padding:6px 6px 4px 10px;font-size:16px;line-height:1}
+#tscvideo .vt span{flex:1;color:var(--lime);padding-top:3px}
+#tscvideo .vt a{background:var(--arancio);color:#000;text-decoration:none;border-radius:7px;padding:6px 8px 2px}
+#tscvideo .vt button{background:none;border:0;color:var(--beige);font:24px/1 Arial,sans-serif;cursor:pointer;padding:0 4px}
+#tscvideo iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+@media (max-width:600px){#tscvideo{width:230px}}
+
+/* ---------------------------------------------------------------- sito di voto: pagina normale, pensata per il telefono */
+body.vota{min-height:100vh;background:#111 url("assets/pattern/nero-linee-arancio.jpg") center/cover fixed}
+body.vota::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:-1}
+.vtesta{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 12px 4px;flex-wrap:wrap;text-align:center}
+.vtesta img{width:110px;height:auto;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.6))}
+.vtesta h1{margin:0 0 6px;font-weight:normal;font-size:clamp(30px,7vw,64px);--st:9px;--sh:5px;padding-top:8px}
+.vtesta .marchio{font-size:20px;padding:8px 14px 3px;border-width:4px}
+main{max-width:1000px;margin:0 auto;padding:6px 12px 0}
+.vista{display:none}.vista.on{display:block}
+.vsub{text-align:center;font-size:clamp(18px,3.6vw,28px);--st:6px;margin:10px 0 18px}
+#ruoli{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ruolo{display:block;text-align:left;background:var(--beige);color:#000;border:5px solid #000;border-radius:16px;box-shadow:6px 6px 0 var(--arancio);font-family:var(--font);padding:16px 16px 10px;cursor:pointer}
+.ruolo b{display:block;font-weight:normal;font-size:34px;line-height:1}
+.ruolo span{display:block;font-size:17px;line-height:1.1;margin-top:6px}
+.ruolo:hover{background:#fff}
+.ruolo.chiuso{background:#000;color:var(--beige);border:4px dashed var(--beige);box-shadow:none;cursor:default;opacity:.7}
+.gtesta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:clamp(17px,3.4vw,26px);line-height:1.1;--st:5px;color:#fff;margin-top:8px}
+.gbar{height:14px;background:#2a2a2a;border:3px solid #000;border-radius:8px;overflow:hidden;margin:8px 0 0}
+.gbar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.gchi{text-align:center;font-size:clamp(18px,3.4vw,26px);margin:12px 0 10px;color:var(--beige)}
+#coppia{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+#coppia .vs{align-self:center;font-size:clamp(26px,6vw,64px);--st:7px;--sh:4px;padding-top:8px}
+.carta{display:flex;flex-direction:column;align-items:stretch;min-width:0;background:rgba(0,0,0,.82);color:var(--beige);border:5px solid var(--beige);border-radius:16px;padding:0 0 10px;font-family:var(--font);cursor:pointer;overflow:hidden;transition:transform .15s,border-color .15s,opacity .3s,filter .3s}
+.carta:hover{border-color:var(--arancio)}
+.carta .foto{width:100%;aspect-ratio:1/.82;overflow:hidden}
+.carta .nome{background:var(--beige);color:#000;border-top:4px solid #000;border-bottom:4px solid #000;font-size:clamp(17px,3.7vw,38px);line-height:1;padding:10px 6px 4px;text-align:center}
+.carta .sq{font-size:clamp(11px,2vw,17px);line-height:1.15;text-align:center;padding:8px 6px 0;color:#fff}
+.carta .md{display:flex;justify-content:center;gap:5px;padding:8px 4px 0}
+.carta .md div{flex:1;max-width:120px;border:2px solid var(--beige);border-radius:8px;text-align:center;padding:6px 0 2px}
+.carta .md b{display:block;font-weight:normal;font-size:clamp(17px,3.6vw,32px);line-height:1}
+.carta .md small{display:block;font-size:clamp(8px,1.7vw,14px);color:var(--lime);line-height:1.2}
+.carta .pl{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:8px 5px 0}
+.carta .pl span{border:2px solid var(--lime);color:var(--lime);border-radius:7px;font-size:clamp(9px,1.8vw,15px);line-height:1;padding:5px 6px 2px}
+.carta.scelta{border-color:var(--lime);transform:scale(1.03)}
+.carta.scelta .nome{background:var(--lime)}
+.carta.scelta .rit img{--c:var(--lime)}
+#coppia.deciso .carta:not(.scelta){opacity:.35;filter:grayscale(1)}
+.gbot{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 0}
+.btn{border:4px solid #000}.btn.verde{background:var(--lime)}.btn:disabled{opacity:.4;cursor:default}
+#fine{text-align:center}
+#fine h2{margin:14px 0 0;font-weight:normal;font-size:clamp(34px,8vw,72px);--st:9px;--sh:5px}
+#fcamp{display:flex;justify-content:center;margin-top:6px}
+#fcamp .rit img{--c:var(--lime)}
+.fnome{display:inline-block;background:var(--lime);color:#000;border:5px solid #000;border-radius:14px;box-shadow:6px 6px 0 #000;font-size:clamp(28px,7vw,56px);line-height:1;padding:13px 22px 5px;margin-top:-20px;position:relative}
+.ffin{font-size:20px;margin-top:12px;color:#fff}
+.fstato{font:bold 17px/1.4 Arial,sans-serif;color:var(--beige);max-width:620px;margin:14px auto 0}
+#tscvideo .vt span{cursor:pointer}
+#tscvideo.chiuso iframe{display:none}
+@media (max-width:600px){.vtesta{gap:10px;padding-top:8px}.vtesta img{width:64px}.vtesta .marchio{font-size:15px;padding:6px 10px 2px}#sotto{padding-bottom:90px}}
+@media (min-width:900px){#coppia{max-width:780px;margin:0 auto}}

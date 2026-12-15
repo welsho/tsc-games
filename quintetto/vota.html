@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSC Games · Vota il tuo quintetto</title>
+<link rel="stylesheet" href="quintetto.css">
+</head>
+<body class="vota">
+<header class="vtesta">
+  <img src="assets/logo.png" alt="The Swish Club">
+  <div><h1 class="tsc">VOTA IL TUO QUINTETTO</h1><span class="marchio">TSCFUFU</span></div>
+</header>
+<main>
+  <!-- scelta del ruolo -->
+  <section id="scelta" class="vista">
+    <p class="lime vsub">SCEGLI UN RUOLO, GIOCA IL TUO TORNEO: IL TUO CAMPIONE È IL TUO VOTO</p>
+    <div id="ruoli"></div>
+  </section>
+  <!-- una sfida -->
+  <section id="gioco" class="vista">
+    <div class="gtesta"><span class="lime" id="gruolo"></span><span id="gturno"></span></div>
+    <div class="gbar"><i id="gbarra"></i></div>
+    <p class="gchi">TOCCA CHI PASSA IL TURNO</p>
+    <div id="coppia"></div>
+    <div class="gbot"><button class="btn" id="gindietro">◂ TORNA INDIETRO</button><button class="btn" id="gesci">CAMBIA RUOLO</button></div>
+  </section>
+  <!-- il tuo campione -->
+  <section id="fine" class="vista">
+    <h2 class="tsc" id="ftit"></h2>
+    <div id="fcamp"></div>
+    <div class="fnome" id="fnome"></div>
+    <div class="ffin" id="ffin"></div>
+    <p class="fstato" id="fstato"></p>
+    <div class="gbot"><a class="btn verde" href="quintetto-community.html">IL QUINTETTO DELLA COMMUNITY</a><button class="btn" id="fruoli">VOTA UN ALTRO RUOLO</button><button class="btn" id="frigioca">RIGIOCA</button></div>
+  </section>
+</main>
+<div id="sotto">
+  <div class="nav">
+    <a href="quintetto.html">IL QUINTETTO DI TSC</a>
+    <a href="quintetto-community.html">IL QUINTETTO DELLA COMMUNITY</a>
+    <a href="vota.html" class="qui">VOTA IL TUO</a>
+  </div>
+  <p class="nota">Un voto per dispositivo e per ruolo: conta il primo campione che scegli. Puoi rigiocare quante volte vuoi, solo per gioco.</p>
+  <div class="social" id="social"></div>
+</div>
+<script src="dati-quintetto.js"></script>
+<script src="tscfufu-comune.js"></script>
+<script src="vota.js"></script>
+</body>
+</html>
