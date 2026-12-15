@@ -68,7 +68,7 @@ a{color:inherit}
 /* ---------------------------------------------------------------- parti del sito pubblico (non in OBS) */
 .obs #sotto,.obs #tscvideo{display:none}
 body.obs{overflow:hidden}
-#sotto{max-width:1100px;margin:0 auto;padding:26px 18px 120px;text-align:center}
+#sotto{max-width:1100px;margin:0 auto;padding:26px 18px 270px;text-align:center}
 .nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .nav a,.btn{display:inline-block;background:var(--beige);color:#000;text-decoration:none;border:4px solid #000;border-radius:12px;box-shadow:5px 5px 0 var(--arancio);font-family:var(--font);font-size:24px;line-height:1;padding:13px 18px 7px;cursor:pointer}
 .nav a.qui{background:var(--lime)}
