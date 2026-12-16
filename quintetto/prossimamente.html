@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prossimamente · The Swish Club</title>
+<link rel="stylesheet" href="quintetto.css">
+</head>
+<body class="vota prossimo" data-pagina="prossimamente">
+<header class="vtesta">
+  <a href="quintetto.html"><img src="assets/logo.png" alt="The Swish Club"></a>
+  <div><h1 class="tsc">TSCFUFU</h1><span class="marchio">PROSSIMAMENTE</span></div>
+</header>
+<main class="pmain">
+  <div class="pscena">
+    <div class="pombra"></div>
+    <img class="pgufo" src="assets/mascotte.png" alt="La mascotte di The Swish Club">
+    <div class="ppalla"></div>
+  </div>
+  <h2 class="tsc ptit" id="ptit">PROSSIMAMENTE</h2>
+  <p class="psub lime" id="psub">IL TORNEO È IN PREPARAZIONE</p>
+  <p class="ptesto" id="ptesto">Lo giochiamo in una delle prossime live: la chat vota, il club sceglie chi passa. Seguici per non perderlo.</p>
+  <div class="social psocial" id="social"></div>
+  <div class="gbot"><a class="btn verde" href="vota.html">GLI ALTRI TSCFUFU</a><a class="btn" href="quintetto.html">IL QUINTETTO ALL TIME DEL CLUB</a></div>
+</main>
+<div id="sotto">
+  <div class="nav">
+    <a href="quintetto.html">IL QUINTETTO ALL TIME DEL CLUB</a>
+    <a href="quintetto-community.html">IL QUINTETTO ALL TIME DELLA COMMUNITY</a>
+    <a href="vota.html">TSCFUFU</a>
+    <a href="tabellone.html">I TABELLONI</a>
+  </div>
+</div>
+<script src="dati-quintetto.js"></script>
+<script src="tscfufu-comune.js"></script>
+<script>
+/* pagina «prossimamente» di un ruolo senza TSCFUFU: prossimamente.html?ruolo=<id> */
+(() => {
+  const T = window.TSCQ, r = T.ruolo(new URLSearchParams(location.search).get('ruolo') || '');
+  if (r) {
+    const plurale = { guardia: 'DELLE GUARDIE', alapiccola: 'DELLE ALI PICCOLE', alagrande: 'DELLE ALI GRANDI', centro: 'DEI CENTRI', sesto: 'DEL SESTO UOMO', allenatore: 'DEGLI ALLENATORI', play: 'DEI PLAYMAKER' }[r.id];
+    document.getElementById('ptit').textContent = r.nome;
+    document.getElementById('psub').textContent = 'IL TSCFUFU ' + (plurale || 'DI ' + r.nome) + ' ARRIVA PRESTO';
+    document.title = r.nome.charAt(0) + r.nome.slice(1).toLowerCase() + ': prossimamente · The Swish Club';
+  }
+  document.getElementById('social').innerHTML = T.social(); T.video();
+})();
+</script>
+</body>
+</html>

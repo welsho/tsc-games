@@ -26,11 +26,13 @@
 
   // ---------------------------------------------------------------- scelta del ruolo
   function ruoli() {
-    mostra('scelta'); const box = $('#ruoli'); box.innerHTML = '';
-    Q.ruoli.forEach(r => {
+    mostra('scelta'); $('#ruoli').innerHTML = ''; $('#altri').innerHTML = '';
+    $('#altrisez').hidden = !(Q.altri || []).length;
+    T.tutti().forEach(r => { const box = Q.ruoli.includes(r) ? $('#ruoli') : $('#altri');
       const d = T.dati(r.id), mio = d && T.giocatore(r.id, T.mioVoto(r.id)), b = document.createElement('button');
       b.className = 'ruolo' + (d ? '' : ' chiuso'); b.disabled = !d;
-      b.innerHTML = `<b>${esc(r.nome)}</b><span>${d ? (mio ? 'IL TUO VOTO: ' + esc(mio.nome) : d.giocatori.length + ' IN GARA · GIOCA E VOTA') : 'PROSSIMAMENTE'}</span>`;
+      const st = T.statoVoto(r.id);
+      b.innerHTML = `<b>${esc(r.nome)}</b><span>${d ? (st.extra ? d.giocatori.length + ' IN GARA · GIOCA PER DIVERTIMENTO' : !st.aperto ? 'VOTO CHIUSO · GIOCA PER DIVERTIMENTO' : (mio ? 'IL TUO VOTO: ' + esc(mio.nome) : d.giocatori.length + ' IN GARA · GIOCA E VOTA') + (st.quando ? ' · FINO AL ' + st.quando : '')) : 'PROSSIMAMENTE'}</span>`;
       if (d) b.onclick = () => entra(r);
       box.appendChild(b);
     });
@@ -89,7 +91,10 @@
     $('#fnome').textContent = p.nome;
     $('#ffin').textContent = fin != null ? 'IN FINALE SU ' + G[fin].nome : '';
     const st = $('#fstato'), gia = T.mioVoto(R.id), vecchio = gia && T.giocatore(R.id, gia);
-    if (gia) st.textContent = gia === p.id ? 'IL TUO VOTO PER ' + p.nome + ' È GIÀ STATO CONTATO.' : 'HAI GIÀ VOTATO ' + (vecchio ? vecchio.nome : '') + ': VALE IL PRIMO VOTO. QUESTA PARTITA È SOLO PER GIOCO.';
+    const sv = T.statoVoto(R.id);
+    if (sv.extra) st.textContent = 'QUESTO TSCFUFU È SOLO PER DIVERTIMENTO: CONDIVIDI IL TUO CAMPIONE!';
+    else if (!sv.aperto) st.textContent = 'IL VOTO PER QUESTO RUOLO È CHIUSO: QUESTA PARTITA È SOLO PER DIVERTIMENTO.';
+    else if (gia) st.textContent = gia === p.id ? 'IL TUO VOTO PER ' + p.nome + ' È GIÀ STATO CONTATO.' : 'HAI GIÀ VOTATO ' + (vecchio ? vecchio.nome : '') + ': VALE IL PRIMO VOTO. QUESTA PARTITA È SOLO PER GIOCO.';
     else {
       st.textContent = 'INVIO IL TUO VOTO…';
       const es = await T.inviaVoto(R.id, p.id);
@@ -100,6 +105,6 @@
   $('#frigioca').onclick = () => entra(R, true);
   $('#fruoli').onclick = ruoli;
 
-  const q = new URLSearchParams(location.search).get('ruolo'), r0 = q && Q.ruoli.find(r => r.id === q && T.dati(r.id));
+  const q = new URLSearchParams(location.search).get('ruolo'), r0 = q && T.tutti().find(r => r.id === q && T.dati(r.id));
   if (r0) entra(r0); else ruoli();
 })();
