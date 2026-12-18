@@ -859,7 +859,7 @@ function renderIntro() {
   adatta($('#ititolo'), 150, 70);
   $('#inota').textContent = `${Math.round(DUR / 1000)} SECONDI A SFIDA${DURF !== DUR ? ', ' + Math.round(DURF / 1000) + ' IN FINALE' : ''} · UN VOTO A TESTA, VALE L’ULTIMO · CHI PASSA LO DECIDE IL CLUB`;
   const rip = !!S.torna || haProgressi();
-  let n = `${N} PLAYMAKER`;
+  let n = `${N} ${D.plurale || 'PLAYMAKER'}`;
   if (haProgressi()) n = vincitore(R - 1, 0) != null ? 'PARTITA FINITA' : `${breve(S.r)} · SFIDA ${S.m + 1} DI ${sfide(S.r)}`;
   $('#inum').textContent = n;
   $('#briprendi').classList.toggle('nasc', !rip);
@@ -872,7 +872,7 @@ function renderCartello() {
   const fin = n === 2 && R > 1;
   $('#cartello').classList.toggle('fin', fin);
   const t = $('#ctit'); t.textContent = fin ? 'LA FINALE' : turno(r); adatta(t, fin ? 150 : 230, 90);
-  $('#csub').textContent = n === 2 ? 'I DUE FINALISTI · NE RESTA UNO SOLO' : `${n} PLAYMAKER · ${n / 2} SFIDE`;
+  $('#csub').textContent = n === 2 ? (D.finalisti || 'I DUE FINALISTI · NE RESTA UNO SOLO') : `${n} ${D.plurale || 'PLAYMAKER'} · ${n / 2} SFIDE`;
   const box = $('#cfacce'); box.innerHTML = ''; box.style.width = '';
   if (fin) {                                         // presentazione dei finalisti: ritratto, nome e tutti gli avversari battuti
     coppia(r, 0).forEach((gi, k) => {
