@@ -61,4 +61,5 @@ window.TSC_FUFU_MISURE["fufu/guardia"] = {"ainge":{"w":260,"h":190,"x":5,"y":0,"
 "toney":{"w":260,"h":190,"x":53,"y":0,"bw":146,"bh":190,"cx":130,"opaca":false},
 "wade":{"w":1040,"h":760,"x":63,"y":60,"bw":932,"bh":700,"cx":523,"opaca":false},
 "westphal":{"w":260,"h":190,"x":4,"y":0,"bw":216,"bh":190,"cx":147,"opaca":false},
+"white":{"w":260,"h":190,"x":0,"y":1,"bw":207,"bh":189,"cx":119,"opaca":false},
 "williams":{"w":1040,"h":760,"x":115,"y":4,"bw":797,"bh":756,"cx":524,"opaca":false}};
