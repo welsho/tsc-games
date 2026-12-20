@@ -19,8 +19,33 @@
     }
     await caricaVoti();
   }
-  const dati = id => (window.TSC_FUFU || {})[id] || null;
+  const grezzi = id => (window.TSC_FUFU || {})[id] || null;
   const risultato = id => (window.TSC_RISULTATI || {})[id] || null;
+  // un ruolo «in attesa» (sito pubblico, TSCFUFU non ancora andato in live) resta «prossimamente» finché non arriva il risultato
+  const dati = id => { const r = ruolo(id); return r && r.attesa && !risultato(id) ? null : grezzi(id); };
+  // righe del foglio: valori separati da virgola, con le virgolette raddoppiate dentro le celle
+  function righeCsv(t) {
+    const out = []; let riga = [], c = '', q = false;
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { riga.push(c); c = ''; }
+      else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; riga.push(c); c = ''; out.push(riga); riga = []; }
+      else c += ch;
+    }
+    if (c || riga.length) { riga.push(c); out.push(riga); }
+    return out;
+  }
+  // risultato di una live arrivato da solo dal gioco (riga «risultato:<ruolo>»): vale l'ultimo, e solo se non c'è già il file in risultati/
+  function risultatoDalFoglio(id, testo) {
+    const d = grezzi(id); if (!d || risultato(id)) return;
+    try {
+      const x = JSON.parse(testo), ok = pid => d.giocatori.some(g => g.id === pid);
+      if (x.ruolo !== id || !ok(x.campione) || !Array.isArray(x.sfide) || !Array.isArray(x.ordine) || x.ordine.length !== d.giocatori.length || !x.ordine.every(ok)) return;
+      (window.TSC_RISULTATI = window.TSC_RISULTATI || {})[id] = x;
+    } catch (e) {}
+  }
   const giocatore = (id, pid) => { const d = dati(id); return d ? d.giocatori.find(p => p.id === pid) || null : null; };
 
   // ritratto scontornato: mai deformato, figura intera in basso, volto al centro
@@ -86,8 +111,10 @@
     try {
       const r = await fetch(V.foglio, { cache: 'no-store' }); if (!r.ok) return;   // foglio non ancora pubblicato
       const t = await r.text();
-      t.split(/\r?\n/).slice(1).forEach(riga => {
-        const c = riga.split(',').map(x => x.replace(/^"|"$/g, '').trim()); if (c.length < 3) return;
+      const righe = righeCsv(t).slice(1).filter(c => c.length >= 3).map(c => c.map(x => x.trim())), arrivati = {};
+      righe.forEach(([ , ruolo, v]) => { if (ruolo.startsWith('risultato:')) arrivati[ruolo.slice(10)] = v; });
+      Object.keys(arrivati).forEach(id => risultatoDalFoglio(id, arrivati[id]));
+      righe.forEach(c => {
         const [ , ruolo, pid] = c; if (!giocatore(ruolo, pid)) return;
         (votiSito[ruolo] = votiSito[ruolo] || {})[pid] = ((votiSito[ruolo] || {})[pid] || 0) + 1;
       });
@@ -194,5 +221,5 @@
 
   const social = () => (Q.social || []).filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nome)}</a>`).join('');
 
-  window.TSCQ = { Q, tutti, ruolo, esc, carica, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, video, social, sitoAttivo: () => sitoAttivo };
+  window.TSCQ = { Q, tutti, ruolo, esc, carica, caricaVoti, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, video, social, sitoAttivo: () => sitoAttivo };
 })();
