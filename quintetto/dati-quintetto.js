@@ -49,7 +49,8 @@ window.TSC_QUINTETTO = {
       giochi:        "https://www.youtube.com/watch?v=ED_3n29Hiss",   // Le nostre hot takes
       prossimamente: "https://www.youtube.com/watch?v=0_kJGSdrLBo",   // TSC Ep. 0 con Tommy Marino
       ilpiugrande:   "https://www.youtube.com/watch?v=6uYz0uesAGs",   // NBA History: ha ragione la chat
-      tierlist:      "https://www.youtube.com/watch?v=JGfb3fPW03A",   // La tier list ufficiale NBA 26/27
+      tier2627:      "https://www.youtube.com/watch?v=JGfb3fPW03A",   // La tier list ufficiale NBA 26/27 (live del 19 ottobre 2026)
+      tierlist:      "https://www.youtube.com/watch?v=JGfb3fPW03A",   // la stessa live di ottobre: è quella che si giudica, non la live della resa dei conti
       npc:           "https://www.youtube.com/watch?v=5VTZ2pE52X0",   // I primi giorni della nuova stagione
       wanted:        "https://www.youtube.com/watch?v=HEXIsDENKZ4"    // Le vostre hot takes
     } },

@@ -198,18 +198,19 @@
      Se si cambia pagina mentre un video è in riproduzione, la pagina nuova riprende lo stesso video dallo stesso punto.
      Se lo si mette in pausa o si chiude il riquadro, la pagina nuova mostra il suo video. */
   const KVID = 'tsc_video_in_corso';
-  function video(chiave, opz = {}) {                   // chiave = la pagina (vedi youtube.pagine); opz.auto false = non parte da solo
+  function video(chiave, opz = {}) {                   // chiave = la pagina (vedi youtube.pagine); opz.auto false = non parte da solo; opz.suo = sempre il video della pagina
     if (location.protocol === 'file:') return;         // YouTube non parte nelle pagine aperte come file
     const y = Q.youtube || {}; chiave = chiave || document.body.dataset.pagina;
     const idDi = u => (String(u || '').match(/(?:v=|youtu\.be\/|embed\/|live\/|shorts\/)([\w-]{11})/) || [])[1];
     const ids = [...new Set([(y.pagine || {})[chiave], ...(y.video || []), ...tutti().map(r => r.video)].map(idDi).filter(Boolean))];
     let prima = null; try { prima = JSON.parse(sessionStorage.getItem(KVID)); } catch (e) {}
+    if (opz.suo && (y.pagine || {})[chiave]) prima = null;   // la pagina vuole il suo video: non continua quello della pagina prima
     const segue = prima && prima.playing && prima.id;   // un video stava andando nella pagina prima
     if (!ids.length && !segue && !y.idCanale) return;
     const pag = !!(y.pagine || {})[chiave];
     const b = document.createElement('div'); b.id = 'tscvideo';
-    b.innerHTML = `<div class="vt"><span>▶ ${segue ? 'IN RIPRODUZIONE' : ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><div id="tscvideoplayer"></div>`;
-    if (innerWidth <= 600 || opz.chiuso) b.classList.add('chiuso');   // sul telefono e nei giochi parte ridotto a una striscia
+    b.innerHTML = `<div class="vt"><span>▶ ${opz.etichetta ? esc(opz.etichetta) : segue ? 'IN RIPRODUZIONE' : ids.length ? (pag ? 'DAL CANALE' : 'LE PUNTATE TSCFUFU') : 'I VIDEO DI TSC'}</span><a href="${esc(y.canale || '#')}" target="_blank" rel="noopener">ISCRIVITI</a><button title="Chiudi" aria-label="Chiudi il video">×</button></div><div id="tscvideoplayer"></div>`;
+    if ((innerWidth <= 600 || opz.chiuso) && !opz.suo) b.classList.add('chiuso');   // sul telefono e nei giochi parte ridotto a una striscia; con opz.suo parte aperto
     b.querySelector('.vt span').onclick = () => b.classList.toggle('chiuso');
     document.body.appendChild(b);
     const primo = segue ? prima.id : ids[0], resto = ids.filter(i => i !== primo);

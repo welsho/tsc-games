@@ -82,7 +82,7 @@ body.obs{overflow:hidden}
 #tscvideo .vt span{flex:1;color:var(--lime);padding-top:3px}
 #tscvideo .vt a{background:var(--arancio);color:#000;text-decoration:none;border-radius:7px;padding:6px 8px 2px}
 #tscvideo .vt button{background:none;border:0;color:var(--beige);font:24px/1 Arial,sans-serif;cursor:pointer;padding:0 4px}
-#tscvideo iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#tscvideo iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0}
 @media (max-width:600px){#tscvideo{width:230px}}
 
 /* ---------------------------------------------------------------- sito di voto: pagina normale, pensata per il telefono */
@@ -218,7 +218,8 @@ main{max-width:1000px;margin:0 auto;padding:6px 12px 0}
 .psub{font-size:clamp(18px,3.6vw,28px);margin:10px 0 0}
 .ptesto{font:bold 16px/1.5 Arial,sans-serif;color:#eee;max-width:560px;margin:12px auto 0}
 .psocial a{font-size:24px;padding:14px 18px 8px}
-.prossimo .vtesta a{display:contents}
+.vtesta>a{display:contents}
+a.logo{display:block}a.logo img{width:100%;height:100%;object-fit:contain}
 @media (prefers-reduced-motion:reduce){.pgufo,.ppalla,.pombra{animation:none}}
 /* leggibilità: i testi appoggiati direttamente sullo sfondo a strisce sono verdi con un'ombra nera, mai color panna */
 .nota,.gchi,.fstato,.vsez2,.ptesto,.tproi p,.tcamp small,.gtesta,.ffin,.piede{color:var(--lime);text-shadow:0 0 3px #000,0 0 6px #000,2px 2px 0 #000}
