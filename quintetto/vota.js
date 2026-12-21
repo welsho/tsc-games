@@ -84,9 +84,10 @@
   $('#gesci').onclick = ruoli;
 
   // ---------------------------------------------------------------- il tuo campione e il voto
+  const TUO = () => (/^(GUARDIA|ALA)/.test(R.nome) ? 'LA TUA ' : 'IL TUO ') + R.nome;      // «la tua guardia», «il tuo playmaker»
   async function fine() {
     mostra('fine'); const gi = S.vinc[NR - 1][0], p = G[gi], fin = coppia(NR - 1, 0).find(g => g !== gi);
-    $('#ftit').textContent = 'IL TUO ' + R.nome;
+    $('#ftit').textContent = TUO();
     const box = $('#fcamp'); box.innerHTML = ''; box.appendChild(T.ritratto(R.id, p, 300, 290));
     $('#fnome').textContent = p.nome;
     $('#ffin').textContent = fin != null ? 'IN FINALE SU ' + G[fin].nome : '';
@@ -98,9 +99,11 @@
     else {
       st.textContent = 'INVIO IL TUO VOTO…';
       const es = await T.inviaVoto(R.id, p.id);
-      st.textContent = es === 'inviato' ? 'VOTO INVIATO: ' + p.nome + ' È IL TUO ' + R.nome + ' NEL QUINTETTO DELLA COMMUNITY.' : es === 'locale' ? 'VOTO SEGNATO SU QUESTO DISPOSITIVO. LA RACCOLTA ONLINE DEI VOTI APRE PRESTO.' : 'NON SONO RIUSCITO A INVIARE IL VOTO: RIPROVA PIÙ TARDI.';
+      st.textContent = es === 'inviato' ? 'VOTO INVIATO: ' + p.nome + ' È ' + TUO() + ' NEL QUINTETTO DELLA COMMUNITY.' : es === 'locale' ? 'VOTO SEGNATO SU QUESTO DISPOSITIVO. LA RACCOLTA ONLINE DEI VOTI APRE PRESTO.' : 'NON SONO RIUSCITO A INVIARE IL VOTO: RIPROVA PIÙ TARDI.';
       if (es === 'errore') { try { localStorage.removeItem('tsc_tscfufu_voto_' + R.id); } catch (e) {} }
     }
+    // il tabellone intero va al tabellone della community: solo quello del proprio voto (stesso campione), una volta sola
+    if (!sv.extra && sv.aperto && T.mioVoto(R.id) === p.id) T.inviaTabellone(R.id, G.map((_, g) => S.vinc.filter(t => t.includes(g)).length).join(''));
   }
   $('#frigioca').onclick = () => entra(R, true);
   $('#fruoli').onclick = ruoli;

@@ -11,12 +11,45 @@
   const giocati = Q.ruoli.filter(r => T.risultato(r.id) && T.dati(r.id));
   const qs = new URLSearchParams(location.search);
   let R = giocati.find(r => r.id === qs.get('ruolo')) || giocati[0], turno = null;
+  let vista = qs.get('vista') === 'community' ? 'community' : 'live', ordina = null;      // vista: la live o i tabelloni giocati sul sito
 
   if (!R) { $('#tcorpo').innerHTML = '<p class="vsub lime">IL PRIMO TABELLONE ARRIVA DOPO LA PRIMA LIVE</p>'; return; }
 
   function ruoli() {
     $('#truoli').innerHTML = Q.ruoli.map(r => { const ok = giocati.includes(r); return `<button class="tchip${r === R ? ' on' : ''}" ${ok ? `data-r="${r.id}"` : 'disabled'}>${esc(r.nome)}</button>`; }).join('');
-    $('#truoli').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { R = giocati.find(r => r.id === b.dataset.r); turno = null; history.replaceState(null, '', '?ruolo=' + R.id); disegna(); });
+    $('#truoli').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { R = giocati.find(r => r.id === b.dataset.r); turno = null; ordina = null; indirizzo(); disegna(); });
+    $('#tviste').innerHTML = [['live', 'LA LIVE'], ['community', 'LA COMMUNITY']].map(([v, t]) => `<button class="tchip${v === vista ? ' on' : ''}" data-v="${v}">${t}</button>`).join('');
+    $('#tviste').querySelectorAll('[data-v]').forEach(b => b.onclick = () => { vista = b.dataset.v; indirizzo(); disegna(); });
+    $('#ttitolo').textContent = vista === 'community' ? 'IL TABELLONE DELLA COMMUNITY' : 'IL TABELLONE DELLA LIVE';
+  }
+  const indirizzo = () => history.replaceState(null, '', '?ruolo=' + R.id + (vista === 'community' ? '&vista=community' : ''));
+
+  /* Il tabellone della community: ogni tabellone giocato sul sito a voto aperto (uno per dispositivo). Il sorteggio cambia per ognuno,
+     quindi non ci sono sfide fisse: per ogni giocatore si vede in quanti tabelloni è arrivato a ogni fase, dai sedicesimi al titolo. */
+  const FASI = { 32: ['32', 'SEDICESIMI'], 16: ['16', 'OTTAVI'], 8: ['8', 'QUARTI'], 4: ['SEMI', 'SEMIFINALI'], 2: ['FIN.', 'FINALE'], 1: ['VINCE', 'CAMPIONE'] };
+  function disegnaCommunity(c) {
+    const tc = T.tabelloneCommunity(R.id), d = T.dati(R.id), N = d.giocatori.length, NR = tc.turni, gioca = 'vota.html?ruolo=' + encodeURIComponent(R.id);
+    const sv = T.statoVoto(R.id), tit = esc(d.titolo ? d.titolo + ' ' + (d.titolo2 || '') : R.nome);
+    if (!tc.n) {
+      const v = document.createElement('div'); v.className = 'tproi tcvuoto';
+      v.innerHTML = `<h3 class="lime">${tit}</h3><p>Ancora nessun tabellone giocato sul sito per questo ruolo.${sv.aperto ? ' Gioca il TSCFUFU: il tuo tabellone entra qui, con le percentuali di ogni fase.' : ''}</p><a class="t4go" href="${gioca}">▶ GIOCA IL TSCFUFU</a>`;
+      c.appendChild(v); return;
+    }
+    if (ordina == null) ordina = NR - 1;
+    const righe = tc.righe.slice().sort((x, y) => { for (let k = ordina; k < NR; k++) if (y.perc[k] !== x.perc[k]) return y.perc[k] - x.perc[k]; for (let k = ordina - 1; k >= 0; k--) if (y.perc[k] !== x.perc[k]) return y.perc[k] - x.perc[k]; return 0; });
+    const primo = tc.righe.slice().sort((x, y) => { for (let k = NR - 1; k >= 0; k--) if (y.perc[k] !== x.perc[k]) return y.perc[k] - x.perc[k]; return 0; })[0];
+    const top = document.createElement('div'); top.className = 'tcamp';
+    top.innerHTML = `<div class="tcf"></div><div><span class="lime">${tit}</span><b>${esc(primo.p.nome)}</b><em>CAMPIONE NEL ${T.pc(primo.perc[NR - 1])} DEI TABELLONI</em><small>${tc.n} ${tc.n === 1 ? 'TABELLONE GIOCATO' : 'TABELLONI GIOCATI'} SUL SITO${sv.aperto && sv.quando ? ' · VOTO APERTO FINO AL ' + sv.quando : sv.aperto ? ' · VOTO APERTO' : ' · VOTO CHIUSO'}</small></div>`;
+    top.querySelector('.tcf').appendChild(T.ritratto(R.id, primo.p, 170, 150)); c.appendChild(top);
+    const fasi = [...Array(NR).keys()].map(k => FASI[N >> (k + 1)] || ['T' + (k + 2), 'TURNO ' + (k + 2)]);
+    const tb = document.createElement('div'); tb.className = 'tcm'; tb.style.setProperty('--fasi', NR);
+    tb.innerHTML = `<div class="tcr tch"><span>ARRIVA A…</span>${fasi.map((f, k) => `<button class="${k === ordina ? 'on' : ''}" data-k="${k}" title="${f[1]}">${f[0]}</button>`).join('')}</div>` +
+      righe.map((x, i) => `<div class="tcr${x.perc[0] ? '' : ' zero'}"><span><i>${i + 1}</i>${nome(x.p)}</span>${x.perc.map((v, k) => `<em class="${k === ordina ? 'on' : ''}" style="--v:${(v * 100).toFixed(1)}%">${v ? T.pc(v) : '–'}</em>`).join('')}</div>`).join('');
+    tb.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { ordina = +b.dataset.k; disegna(); });
+    c.appendChild(tb);
+    const n = document.createElement('p'); n.className = 'nota';
+    n.textContent = 'Percentuale dei tabelloni giocati sul sito in cui il giocatore è arrivato a quella fase: 32 = sedicesimi, 16 = ottavi, 8 = quarti, poi semifinali, finale e titolo. Tocca una fase per ordinare. Ogni tabellone ha il suo sorteggio.';
+    c.appendChild(n);
   }
 
   const nome = (p, x) => p ? esc(p.corto || p.nome) : x || '?';
@@ -39,6 +72,7 @@
     const Rs = T.risultato(R.id), N = Rs.giocatori || Rs.ordine.length, NR = Math.round(Math.log2(N));
     if (turno == null) turno = NR - 1;
     const c = $('#tcorpo'); c.innerHTML = '';
+    if (vista === 'community') { disegnaCommunity(c); return; }
     // il campione e il suo percorso
     const camp = T.giocatore(R.id, Rs.campione), fin = T.giocatore(R.id, Rs.finalista);
     const perc = Rs.sfide.filter(s => s.v === Rs.campione).sort((x, y) => x.r - y.r).map(s => { const o = T.giocatore(R.id, s.a === Rs.campione ? s.b : s.a), k = s.a === Rs.campione ? 0 : 1, t = s.chat[0] + s.chat[1]; return `${nome(o)}${t ? ' ' + Math.round(s.chat[k] / t * 100) + '%' : ''}`; });

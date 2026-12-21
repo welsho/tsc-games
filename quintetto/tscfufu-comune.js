@@ -105,8 +105,34 @@
 
   // voti del sito: dal foglio pubblicato (colonne: data, ruolo, giocatore) più il voto fatto su questo dispositivo
   let votiSito = {}, sitoAttivo = false;
+  /* Tabelloni della community: chi gioca il TSCFUFU sul sito manda anche il suo tabellone intero, come una cifra per giocatore
+     (quanti turni ha vinto, nell'ordine del file dei dati). Da qui le percentuali di chi arriva a ogni fase. */
+  let tabComm = {};
+  function contaTabellone(id, v) {
+    const d = dati(id); if (!d) return;
+    const N = d.giocatori.length, NR = Math.round(Math.log2(N));
+    if (v.length !== N || !/^\d+$/.test(v)) return;
+    const liv = [...v].map(Number);
+    for (let k = 1; k <= NR; k++) if (liv.filter(x => x >= k).length !== N >> k) return;      // un tabellone vero: 32 passano il primo turno, 16 il secondo...
+    if (liv.some(x => x > NR)) return;
+    const t = tabComm[id] = tabComm[id] || { n: 0, c: d.giocatori.map(() => new Array(NR).fill(0)) };
+    t.n++; liv.forEach((x, i) => { for (let k = 0; k < x; k++) t.c[i][k]++; });
+  }
+  // per ogni giocatore, la quota di tabelloni in cui ha vinto il turno k (0 = primo turno … ultimo = campione)
+  function tabelloneCommunity(id) {
+    const d = dati(id), t = tabComm[id]; if (!d) return null;
+    const NR = Math.round(Math.log2(d.giocatori.length));
+    return { n: t ? t.n : 0, turni: NR, righe: d.giocatori.map((p, i) => ({ p, perc: t ? t.c[i].map(x => x / t.n) : new Array(NR).fill(0) })) };
+  }
+  const KT = 'tsc_tscfufu_tab_';
+  async function inviaTabellone(id, livelli) {          // un tabellone per dispositivo e per ruolo, solo a voto aperto
+    if (!statoVoto(id).aperto || !V.modulo || !V.campoRuolo || !V.campoGiocatore) return;
+    try { if (localStorage.getItem(KT + id)) return; localStorage.setItem(KT + id, '1'); } catch (e) { return; }
+    try { await fetch(V.modulo, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [V.campoRuolo]: 'tabellone:' + id, [V.campoGiocatore]: livelli }) }); }
+    catch (e) { try { localStorage.removeItem(KT + id); } catch (e2) {} }
+  }
   async function caricaVoti() {
-    votiSito = {}; sitoAttivo = false;
+    votiSito = {}; tabComm = {}; sitoAttivo = false;
     if (!V.foglio) return;
     try {
       const r = await fetch(V.foglio, { cache: 'no-store' }); if (!r.ok) return;   // foglio non ancora pubblicato
@@ -114,6 +140,7 @@
       const righe = righeCsv(t).slice(1).filter(c => c.length >= 3).map(c => c.map(x => x.trim())), arrivati = {};
       righe.forEach(([ , ruolo, v]) => { if (ruolo.startsWith('risultato:')) arrivati[ruolo.slice(10)] = v; });
       Object.keys(arrivati).forEach(id => risultatoDalFoglio(id, arrivati[id]));
+      righe.forEach(([ , ruolo, v]) => { if (ruolo.startsWith('tabellone:')) contaTabellone(ruolo.slice(10), v); });
       righe.forEach(c => {
         const [ , ruolo, pid] = c; if (!giocatore(ruolo, pid)) return;
         (votiSito[ruolo] = votiSito[ruolo] || {})[pid] = ((votiSito[ruolo] || {})[pid] || 0) + 1;
@@ -221,5 +248,5 @@
 
   const social = () => (Q.social || []).filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nome)}</a>`).join('');
 
-  window.TSCQ = { Q, tutti, ruolo, esc, carica, caricaVoti, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, video, social, sitoAttivo: () => sitoAttivo };
+  window.TSCQ = { Q, tutti, ruolo, esc, carica, caricaVoti, dati, risultato, giocatore, ritratto, proiezione, statoVoto, pc, classifica, sceltaCommunity, sceltaTsc, inviaVoto, mioVoto, inviaTabellone, tabelloneCommunity, video, social, sitoAttivo: () => sitoAttivo };
 })();
