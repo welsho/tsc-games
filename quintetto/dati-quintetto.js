@@ -24,8 +24,8 @@ window.TSC_QUINTETTO = {
   sottoCommunity: "SCELTO DA VOI: VOTO SUL SITO + CHAT IN LIVE",
 
   ruoli: [
-    { id: "play",       nome: "PLAYMAKER",   gioco: "uwufufu-play.html", dati: "dati-uwufufu.js", cartella: "play", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY", chiusura: "2026-12-21T23:59" },
-    { id: "guardia",    nome: "GUARDIA", gioco: "tscfufu-guardia.html", dati: "dati-tscfufu-guardia.js", cartella: "fufu/guardia", video: "" },
+    { id: "play",       nome: "PLAYMAKER",   gioco: "uwufufu-play.html", dati: "dati-uwufufu.js", cartella: "play", video: "https://www.youtube.com/watch?v=Q_Cw0zy4dyY", chiusura: "2026-12-25T23:59" },
+    { id: "guardia",    nome: "GUARDIA", gioco: "tscfufu-guardia.html", dati: "dati-tscfufu-guardia.js", cartella: "fufu/guardia", chiusura: "2026-12-31T23:59", video: "" },
     { id: "alapiccola", nome: "ALA PICCOLA" },
     { id: "alagrande",  nome: "ALA GRANDE" },
     { id: "centro",     nome: "CENTRO" },
