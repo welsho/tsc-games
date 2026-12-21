@@ -192,8 +192,12 @@ main{max-width:1000px;margin:0 auto;padding:6px 12px 0}
 #altri{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 /* ogni ruolo già giocato porta al suo TSCFUFU */
 .posto.link{cursor:pointer}
-.posto .gfufu{position:absolute;right:-16px;top:262px;z-index:3;width:66px;height:66px;border-radius:50%;background:var(--lime);color:#000;border:4px solid #000;box-shadow:4px 4px 0 var(--arancio);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:26px;line-height:.9;transition:transform .15s}
-.posto .gfufu small{font-size:12px;margin-top:2px}
+.posto .gfufu{position:absolute;right:-76px;top:176px;z-index:7;width:98px;height:98px;border-radius:50%;background:var(--lime);color:#000;border:4px solid #000;box-shadow:5px 5px 0 var(--arancio);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:38px;line-height:.9;transition:transform .15s}
+.posto .gfufu small{font-size:18px;margin-top:3px}
+/* in verticale i ruoli sono affiancati senza spazio: il tasto resta sul bordo e sparisce quando si aprono i primi 4 (che hanno il loro «GIOCA») */
+.vert .posto .gfufu{right:-8px;top:150px;width:84px;height:84px;font-size:32px}
+.vert .posto .gfufu small{font-size:15px}
+.vert .posto.apri .gfufu{display:none}
 .posto.link:hover .gfufu{transform:scale(1.12) rotate(-6deg)}
 .posto.vuoto.link:hover .targa{background:#000;border-color:var(--lime);color:var(--lime)}
 .posto.link:hover .targa{background:#fff}
@@ -218,3 +222,5 @@ main{max-width:1000px;margin:0 auto;padding:6px 12px 0}
 @media (prefers-reduced-motion:reduce){.pgufo,.ppalla,.pombra{animation:none}}
 /* leggibilità: i testi appoggiati direttamente sullo sfondo a strisce sono verdi con un'ombra nera, mai color panna */
 .nota,.gchi,.fstato,.vsez2,.ptesto,.tproi p,.tcamp small,.gtesta,.ffin,.piede{color:var(--lime);text-shadow:0 0 3px #000,0 0 6px #000,2px 2px 0 #000}
+/* in orizzontale il riquadro dei primi 4 si ferma prima del tasto «GIOCA», che resta libero accanto al busto */
+#stage:not(.vert) .posto.ha4 .top4{width:320px}
