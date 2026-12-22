@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Regia · E-JoyFuFu</title>
+<link rel="icon" href="assets/joystick.png">
+<!-- E-JOYFUFU · REGIA IN UNA FINESTRA A PARTE
+     Questa pagina non va in onda: comanda il gioco (gioco.html?t=<id>) aperto in OBS o in un'altra finestra dello stesso browser.
+     Il gioco resta l'unica fonte (partita, tempi, chat): qui si leggono lo stato e i voti e si mandano i comandi.
+     Non va in onda, quindi usa un carattere normale e leggibile; colori e forme sono quelli di E-Joy. -->
+<style>
+  @font-face{font-family:"Daydream";src:url("assets/Daydream.ttf") format("truetype");font-display:block}
+  @font-face{font-family:"PressStart";src:url("assets/PressStart2P-Regular.ttf") format("truetype");font-display:block}
+  :root{--corallo:#ff535c;--rosso:#ff0011;--rosso2:#c4000d;--blu:#0064ff;--blu2:#0047d8;--nero:#1d1d1b;--ghiaccio:#b1cace;--notte:#00093a;--ciano:#19c8f0;--pannello:#000a46}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--notte)}
+  body{min-height:100vh;max-width:860px;margin:0 auto;padding:12px 12px 64px;color:#fff;font:700 16px/1.2 system-ui,"Segoe UI",Arial,sans-serif;user-select:none;-webkit-user-select:none;
+    background:repeating-linear-gradient(0deg,rgba(60,130,255,.14) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(60,130,255,.14) 0 2px,transparent 2px 60px)}
+  button,input{font:inherit}
+  button{cursor:pointer;min-height:54px;padding:6px 12px;border:3px solid #000;background:var(--ghiaccio);color:#000;line-height:1.1;box-shadow:4px 4px 0 #000}
+  button:active:not(:disabled){transform:translate(4px,4px);box-shadow:none}
+  button:disabled{opacity:.3;cursor:default}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+  .nasc{display:none!important}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .marca{display:flex;align-items:flex-end;gap:10px;font:400 26px/1 "Daydream","PressStart",monospace;white-space:nowrap}
+  .marca img{height:34px;display:block}
+  .marca .f{filter:drop-shadow(3px 3px 0 var(--rosso))}
+  .marca .tag{font:400 16px/1 "PressStart",monospace;background:var(--corallo);padding:9px 10px 6px;margin-left:4px}
+  .luci{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--ghiaccio);text-align:right}
+  .luci span{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+  .dot{display:inline-block;width:14px;height:14px;background:#556;flex:none}
+  .dot.on{background:var(--ciano)}.dot.att{background:var(--corallo);animation:batti .8s steps(2) infinite}
+  @keyframes batti{50%{opacity:.25}}
+
+  .nota{margin-top:12px;padding:14px;border:3px solid var(--corallo);background:var(--nero);line-height:1.4;font-weight:600}
+  .nota b{display:block;font-size:19px;color:var(--corallo);margin-bottom:4px}
+  .nota a,.nota button{display:inline-block;margin-top:10px}
+  a.link{color:#000;background:var(--ciano);border:3px solid #000;padding:12px 14px;text-decoration:none;box-shadow:4px 4px 0 #000}
+
+  main{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  body[data-gioco=no] main{opacity:.3;pointer-events:none}
+  body[data-gioco=no] .fondo a{pointer-events:auto}
+  #dove{background:var(--pannello);border:3px solid rgba(90,150,255,.7);padding:10px 12px}
+  #titolo{font-size:13px;color:var(--ciano);letter-spacing:.04em}
+  #punto{font-size:22px;margin-top:3px}
+
+  #tempo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;background:var(--pannello);border:4px solid var(--ghiaccio);padding:8px 12px 10px}
+  #tsec{font:400 50px/1 "Daydream","PressStart",monospace;min-width:92px;text-align:center;padding-top:6px}
+  #tstato{font-size:22px}
+  #ttot{font-size:16px;color:var(--ghiaccio);text-align:right;white-space:nowrap}
+  #tempo u{grid-column:1/4;display:block;height:10px;margin-top:8px;background:var(--nero)}
+  #tbar{display:block;height:100%;width:0;background:var(--ciano)}
+  body[data-voto=aperto] #tempo{border-color:var(--ciano)}body[data-voto=aperto] #tstato{color:var(--ciano)}
+  body[data-voto=pausa] #tempo{border-color:var(--corallo)}body[data-voto=pausa] #tstato{color:var(--corallo)}
+  body[data-voto=chiuso] #tempo{border-color:var(--rosso);background:var(--rosso)}
+  body[data-voto=chiuso] #tbar{background:#fff}
+
+  .duello{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lato{min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px;color:#fff;border-color:#fff;text-align:left;padding:10px 12px;overflow:hidden}
+  .lato.l1{background:var(--blu)}.lato.l2{background:var(--rosso);text-align:right}
+  .lato small{font-size:13px;letter-spacing:.05em;opacity:.9}
+  .lato b{font-size:21px;line-height:1.15;overflow-wrap:anywhere}
+  .lato span{font-size:15px}
+  .lato i{display:block;height:8px;background:rgba(0,0,0,.45);font-style:normal}
+  .lato i u{display:block;height:100%;width:0;background:#fff}
+  .lato.l2 i u{margin-left:auto}
+  .lato.sugg{outline:4px solid #fff;outline-offset:-10px}
+  .lato.acceso{background:#fff;color:#000;border-color:var(--ciano)}
+  .lato.acceso i{background:rgba(0,0,0,.15)}.lato.acceso i u{background:#000}
+  .lato.fuori{background:#333;color:#999;border-color:#666}
+  #magg{font-size:15px;color:var(--ghiaccio);text-align:center}
+
+  .riga{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+  .riga > button{flex:1 1 0;min-width:110px}
+  .riga > button.grande{flex:3 1 0;font-size:20px;background:#fff}
+  .primo{background:#fff}
+  .acceso{background:var(--ciano)}
+  .scuro{background:var(--nero);color:#fff;border-color:var(--ghiaccio)}
+  .et{flex:none;align-self:center;font-size:13px;color:var(--ghiaccio);letter-spacing:.05em;min-width:64px}
+
+  #ospiti{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 12px}
+  .osp{display:grid;grid-template-columns:54px 1fr 54px;align-items:center;gap:6px;background:var(--pannello);border:3px solid rgba(90,150,255,.7);padding:5px}
+  .osp span{text-align:center;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .osp button{min-height:44px;padding:0;box-shadow:none}
+  .osp button.su[data-n="1"]{background:var(--blu);color:#fff;border-color:#fff}
+  .osp button.su[data-n="2"]{background:var(--rosso);color:#fff;border-color:#fff}
+  .mini > button{min-height:44px;min-width:64px;font-size:14px;box-shadow:none}
+  .mini > #azzera{flex:3 1 190px}
+
+  .chat input{flex:2 1 160px;min-width:0;min-height:54px;background:#000;color:#fff;border:3px solid var(--ghiaccio);padding:0 12px;user-select:text;-webkit-user-select:text}
+  .fondo{margin-top:8px;padding-top:12px;border-top:3px solid rgba(90,150,255,.4)}
+  .fondo a{flex:1 1 0;min-width:110px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px 12px;color:#fff;border:3px solid var(--ghiaccio);background:var(--nero);text-decoration:none;font-size:14px}
+  footer{margin-top:14px;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--ghiaccio)}
+  footer kbd{font:inherit;font-weight:700;background:var(--ghiaccio);color:#000;padding:0 5px}
+
+  #avviso{position:fixed;left:12px;right:12px;bottom:12px;max-width:836px;margin:0 auto;background:var(--nero);border:3px solid var(--corallo);padding:13px 14px;font-size:16px;text-align:center;opacity:0;visibility:hidden;pointer-events:none}
+  #avviso.on{opacity:1;visibility:visible}
+
+  body:not([data-fase=sfida]) .s-sfida,body:not([data-fase=intro]) .s-intro,body:not([data-fase=campione]) .s-campione,body[data-fase=intro] .s-gioco{display:none!important}
+  @media(max-width:520px){.lato b{font-size:17px}#tsec{font-size:38px;min-width:70px}#tstato{font-size:17px}}
+</style>
+</head>
+<body data-gioco="no" data-fase="">
+<header>
+  <div class="marca"><img src="assets/logo-ejoy.png" alt="E-JOY"><span class="f">FUFU</span><span class="tag">REGIA</span></div>
+  <div class="luci">
+    <span><span id="tg">CERCO IL GIOCO...</span><i class="dot att" id="lg"></i></span>
+    <span><span id="tc">CHAT</span><i class="dot" id="lc"></i></span>
+  </div>
+</header>
+
+<div class="nota nasc" id="errore"></div>
+<div class="nota nasc" id="manca">
+  <b>IL GIOCO NON È APERTO</b>
+  <span id="mtesto">Apri il gioco in OBS (sorgente browser) oppure in un'altra finestra di questo stesso browser: i comandi qui sotto si accendono da soli.</span><br>
+  <a class="link" id="lapri" target="_blank" rel="noopener">APRI IL GIOCO ▶</a>
+</div>
+<div class="nota nasc" id="doppio"></div>
+<div class="nota nasc" id="baiuto"><b>SUL GIOCO È APERTO IL RIQUADRO DEI COMANDI</b>Finché resta aperto il gioco non va avanti.<br><button id="xaiuto">CHIUDILO</button></div>
+
+<main>
+  <div id="dove"><div id="titolo"></div><div id="punto">—</div></div>
+
+  <div id="tempo" class="s-sfida"><b id="tsec">–</b><span id="tstato"></span><span id="ttot"></span><u><i id="tbar"></i></u></div>
+
+  <div class="duello s-sfida">
+    <button class="lato l1" id="v1" title="Passa chi è a sinistra (A). Un altro clic annulla"><small>◀ PASSA</small><b></b><span></span><i><u></u></i></button>
+    <button class="lato l2" id="v2" title="Passa chi è a destra (L). Un altro clic annulla"><small>PASSA ▶</small><b></b><span></span><i><u></u></i></button>
+  </div>
+  <div id="magg" class="s-sfida"></div>
+
+  <div class="riga s-intro">
+    <button id="riprendi" class="grande" title="Riprende la partita salvata (→)">RIPRENDI ▶</button>
+    <button id="inizia" class="grande" title="Sorteggio e via">INIZIA ▶</button>
+  </div>
+
+  <div class="riga s-gioco">
+    <button id="back" title="Indietro (←)">◀ INDIETRO</button>
+    <button id="next" class="grande" title="Avanti (→ o INVIO)">AVANTI ▶</button>
+  </div>
+  <div class="riga s-sfida">
+    <button id="spazio" title="Apre / mette in pausa / riprende il voto (SPAZIO)">APRI IL VOTO</button>
+    <button id="piu" title="15 secondi in più (T)">+15 S</button>
+    <button id="meno" title="15 secondi in meno (MAIUSC+T)">−15 S</button>
+    <button id="chiudi" title="Chiude subito il voto e mostra la scelta della chat (E)">CHIUDI VOTO</button>
+    <button id="ferma" class="nasc acceso" title="Ferma il passaggio automatico alla sfida dopo (ESC)">FERMA L'AVANTI DA SOLO</button>
+  </div>
+
+  <div class="s-sfida" id="ospiti"></div>
+
+  <div class="riga mini s-sfida">
+    <span class="et">VOTI A MANO</span>
+    <button data-mano="1,1" title="Un voto in più a sinistra (1)">+1 ◀</button><button data-mano="1,-1" title="Un voto in meno a sinistra (MAIUSC+1)">−1 ◀</button>
+    <button data-mano="2,1" title="Un voto in più a destra (2)">+1 ▶</button><button data-mano="2,-1" title="Un voto in meno a destra (MAIUSC+2)">−1 ▶</button>
+    <button id="azzera" class="scuro" title="Azzera i voti della sfida in corso (0 due volte)">AZZERA I VOTI DELLA SFIDA</button>
+  </div>
+
+  <div class="riga">
+    <button id="tab" class="s-gioco" title="Tabellone sul palco (B)">TABELLONE</button>
+    <button id="demo" class="s-sfida" title="Voti finti di prova (D): mai in onda">DEMO</button>
+    <button id="suoni" title="Suoni sì / no (S)">SUONI</button>
+    <button id="salva" class="s-campione primo" title="Salva il risultato della live: servirà alla copia pubblica">SALVA RISULTATO</button>
+  </div>
+
+  <div class="riga chat">
+    <span class="et">CHAT TWITCH</span>
+    <input id="canale" placeholder="nome del canale" autocomplete="off" spellcheck="false">
+    <button id="collega">COLLEGA</button>
+    <button id="live">CANALE E-JOY</button>
+  </div>
+
+  <div class="riga fondo">
+    <button id="dacapo" class="scuro">AZZERA TUTTA LA PARTITA</button>
+    <a id="apri" target="_blank" rel="noopener">APRI IL GIOCO</a>
+    <a href="index.html">ELENCO DEI TORNEI</a>
+  </div>
+</main>
+
+<footer>TASTI, con questa finestra davanti: <kbd>→</kbd> avanti · <kbd>←</kbd> indietro · <kbd>SPAZIO</kbd> voto · <kbd>E</kbd> chiude · <kbd>T</kbd> +15 s · <kbd>A</kbd> <kbd>L</kbd> passa sinistra / destra · <kbd>3</kbd>…<kbd>8</kbd> voto degli ospiti (<kbd>MAIUSC</kbd> = a destra) · <kbd>1</kbd> <kbd>2</kbd> voto a mano · <kbd>B</kbd> tabellone · <kbd>S</kbd> suoni · <kbd>0</kbd> due volte azzera i voti · <kbd>ESC</kbd> ferma l'avanti da solo</footer>
+<div id="avviso"></div>
+
+<script>
+(() => {
+'use strict';
+const QS = new URLSearchParams(location.search), ID = (QS.get('t') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '');
+const $ = s => document.querySelector(s);
+const IO = Math.random().toString(36).slice(2, 10);                // questa finestra di regia
+const LOCALE = /^https?:$/.test(location.protocol) && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+if (!ID) { const e = $('#errore'); e.innerHTML = '<b>NESSUN TORNEO SCELTO</b>Apri la regia dall’elenco dei tornei.<br><a class="link" href="index.html">ELENCO DEI TORNEI ▶</a>'; e.classList.remove('nasc'); $('#tg').textContent = 'NESSUN TORNEO'; return; }
+const GIOCO = 'gioco.html?t=' + encodeURIComponent(ID);
+$('#lapri').href = $('#apri').href = GIOCO;
+if (!LOCALE) $('#mtesto').textContent = 'Apri il gioco in un’altra finestra di QUESTO STESSO BROWSER: i comandi qui sotto si accendono da soli. Dal sito online la regia a parte non raggiunge il gioco dentro OBS: lì si usa «Interagisci» con la tastiera, oppure la versione sul computer della regia (AVVIA E-JOYFUFU).';
+
+/* ------------------------------------------------------------------ collegamento col gioco: stesso browser (BroadcastChannel) e ponte del server locale (gioco in OBS) */
+let bc = null, ponte = LOCALE, nCmd = 0, scelto = null, st = null;
+const giochi = {}, andati = {};                                                 // finestre del gioco sentite di recente
+function manda(msg) {
+  msg.t = ID; msg.da = 'regia'; msg.id = IO;
+  if (bc) try { bc.postMessage(msg); } catch (e) {}
+  if (ponte) fetch('regia/invia?t=' + ID + '&da=regia', { method: 'POST', body: JSON.stringify(msg) }).catch(() => {});
+}
+function cmd(c, ...a) {
+  if (!scelto) { avviso('IL GIOCO NON È COLLEGATO'); return; }
+  manda({ tipo: 'cmd', c, a, per: scelto, k: IO + ':' + (++nCmd) });
+}
+function ricevi(m) {
+  if (!m || m.t !== ID || m.da !== 'gioco' || typeof m.ist !== 'string') return;
+  if (m.tipo === 'via') { andati[m.ist] = Date.now(); delete giochi[m.ist]; scegli(); return; }     // il gioco si è ricaricato o chiuso: si passa subito alla finestra nuova
+  if (Date.now() - (andati[m.ist] || 0) < 5000) return;             // messaggi in ritardo di una finestra che ha già salutato
+  const g = giochi[m.ist] || (giochi[m.ist] = { seq: 0, avv: [] });
+  g.visto = Date.now();
+  if (m.tipo === 'avviso') { if (!g.avv.includes(m.seq)) { g.avv.push(m.seq); if (g.avv.length > 30) g.avv.shift(); if (m.ist === scelto || !scelto) avviso(m.testo); } return; }
+  if (m.tipo !== 'stato' || !(m.seq > g.seq)) return;              // lo stesso stato arriva da due strade: vale il più recente
+  g.seq = m.seq; g.obs = !!m.obs; g.st = m;
+  scegli(); if (m.ist === scelto) { st = m; disegna(); }
+}
+function scegli() {                                                // quale finestra del gioco si comanda: quella in OBS se c'è, altrimenti la prima sentita
+  const ora = Date.now();
+  for (const k in giochi) if (ora - giochi[k].visto > 4500) delete giochi[k];
+  const vivi = Object.keys(giochi).filter(k => giochi[k].st), obs = vivi.find(k => giochi[k].obs);
+  const nuovo = obs || (vivi.includes(scelto) ? scelto : vivi[0]) || null;
+  const d = $('#doppio'); d.classList.toggle('nasc', vivi.length < 2);
+  if (vivi.length > 1) d.innerHTML = `<b>${vivi.length} FINESTRE DEL GIOCO APERTE</b>Questa regia comanda ${obs ? 'quella dentro OBS' : 'la prima che si è collegata'}. Le altre non sono sincronizzate: conviene chiuderle.`;
+  if (nuovo !== scelto) { scelto = nuovo; st = scelto ? giochi[scelto].st : null; disegna(); }
+}
+try { bc = new BroadcastChannel('ejoyfufu_' + ID); bc.onmessage = e => ricevi(e.data); } catch (e) {}
+if (ponte) try {
+  const es = new EventSource('regia/eventi?t=' + ID + '&ruolo=regia');
+  es.onmessage = e => { try { ricevi(JSON.parse(e.data)); } catch (x) {} };
+  es.onerror = () => { if (es.readyState === 2) ponte = false; };
+} catch (e) { ponte = false; }
+const ciao = () => manda({ tipo: 'ciao' });                        // «ci sono»: il gioco risponde con lo stato fresco e toglie il menu dal palco
+ciao();
+try {                                                              // il ritmo lo dà un worker: il browser non lo rallenta quando questa finestra resta coperta a lungo
+  const w = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 1500)'], { type: 'text/javascript' })));
+  w.onmessage = ciao; w.onerror = () => { w.terminate(); setInterval(ciao, 1500); };
+} catch (e) { setInterval(ciao, 1500); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ciao(); });
+addEventListener('pagehide', () => {
+  const m = { tipo: 'via', t: ID, da: 'regia', id: IO };
+  if (bc) try { bc.postMessage(m); } catch (e) {}
+  if (LOCALE && navigator.sendBeacon) try { navigator.sendBeacon('regia/invia?t=' + ID + '&da=regia', JSON.stringify(m)); } catch (e) {}
+});
+
+/* ------------------------------------------------------------------ disegno */
+let tAvv = 0;
+function avviso(t) { const a = $('#avviso'); a.textContent = t; a.classList.add('on'); clearTimeout(tAvv); tAvv = setTimeout(() => a.classList.remove('on'), 3200); }
+let ospitiFatti = '';
+function disegna() {
+  const b = document.body, on = !!st;
+  b.dataset.gioco = on ? 'si' : 'no';
+  $('#lg').className = 'dot ' + (on ? 'on' : 'att');
+  $('#tg').textContent = on ? 'GIOCO COLLEGATO' + (giochi[scelto] && giochi[scelto].obs ? ' · IN OBS' : '') : 'CERCO IL GIOCO...';
+  $('#baiuto').classList.toggle('nasc', !(on && st.aiuto));
+  if (!on) { b.dataset.fase = ''; b.dataset.voto = ''; $('#lc').className = 'dot'; $('#tc').textContent = 'CHAT'; return; }
+  b.dataset.fase = st.fase; b.dataset.voto = st.fase === 'sfida' ? (st.vinto ? 'deciso' : st.stato) : '';
+  $('#lc').className = 'dot ' + (st.chat === 'on' ? 'on' : st.chat === 'att' ? 'att' : '');
+  $('#tc').textContent = st.chat === 'on' ? 'CHAT #' + st.canale : st.chat === 'att' ? 'COLLEGO #' + st.canale + '...' : 'CHAT NON COLLEGATA';
+  document.title = 'Regia · ' + (st.titolo || 'E-JoyFuFu');
+  $('#titolo').textContent = st.titolo || '';
+  const qui = st.turno ? (st.finale ? 'FINALE' : `${st.turno} · SFIDA ${st.m + 1} DI ${st.sfide}`) : '';
+  $('#punto').textContent = st.fase === 'intro' ? (st.finita ? 'APERTURA · PARTITA FINITA' : st.riprendi && qui ? 'APERTURA · IN SOSPESO: ' + qui : 'APERTURA · PRONTI A PARTIRE')
+    : st.fase === 'cartello' ? 'CARTELLO: ' + (st.finale ? 'LA FINALE' : st.turno) : st.fase === 'campione' ? 'CAMPIONE: ' + (st.campione || '') : qui;
+  // apertura
+  $('#riprendi').classList.toggle('nasc', !st.riprendi);
+  const bi = $('#inizia'); if (bi.dataset.sicuro !== '1') bi.textContent = st.riprendi ? 'NUOVA PARTITA' : 'INIZIA ▶';
+  bi.classList.toggle('scuro', !!st.riprendi); bi.classList.toggle('grande', !st.riprendi);
+  // avanti / indietro
+  const nx = $('#next'); nx.textContent = st.avanti || 'AVANTI ▶';
+  nx.disabled = !!st.avantiNo || (st.fase === 'sfida' && !st.tab && st.stato === 'chiuso' && !st.vinto);
+  $('#tab').classList.toggle('acceso', !!st.tab); $('#demo').classList.toggle('acceso', !!st.demo);
+  $('#suoni').classList.toggle('acceso', !st.muto); $('#suoni').textContent = st.muto ? 'MUTO' : 'SUONI';
+  const can = st.canale || st.campo || '';                         // il canale collegato (o quello scritto nel gioco): non si tocca mentre lo si sta scrivendo qui
+  if (document.activeElement !== $('#canale') && can && $('#canale').dataset.visto !== can) { $('#canale').value = can; $('#canale').dataset.visto = can; }
+  if (st.fase !== 'sfida') return;
+  // la sfida
+  const tot = st.tot || 0;
+  [1, 2].forEach(l => {
+    const e = $('#v' + l), n = st.C[l - 1], pc = tot ? Math.round(n / tot * 100) : 0;
+    e.querySelector('b').textContent = st.nomi[l - 1];
+    e.querySelector('span').textContent = (tot ? `${n} ${n === 1 ? 'VOTO' : 'VOTI'} · ${pc}%` : 'NESSUN VOTO') + (st.scelta === l ? ' · SCELTA DELLA CHAT' : '');
+    e.querySelector('u').style.width = (tot ? n / tot * 100 : 0).toFixed(1) + '%';
+    e.querySelector('small').textContent = st.vinto === l ? 'È PASSATO · UN ALTRO CLIC ANNULLA' : st.vinto ? 'ELIMINATO' : l === 1 ? '◀ PASSA' : 'PASSA ▶';
+    e.classList.toggle('acceso', st.vinto === l); e.classList.toggle('fuori', !!st.vinto && st.vinto !== l); e.classList.toggle('sugg', !st.vinto && st.sugg === l);
+  });
+  $('#magg').textContent = st.ospiti.length ? `LIVE + CONDOMINIO   ${st.magg[0]} – ${st.magg[1]}` + (st.sugg && !st.vinto ? '   ·   IN MAGGIORANZA: ' + st.nomi[st.sugg - 1] : '') : '';
+  $('#ttot').textContent = `${tot} ${tot === 1 ? 'VOTO' : 'VOTI'}`;
+  $('#spazio').textContent = st.spazio || 'APRI IL VOTO'; $('#spazio').disabled = !!st.vinto;
+  $('#chiudi').disabled = st.stato === 'chiuso';
+  $('#piu').disabled = $('#meno').disabled = st.stato === 'chiuso';
+  $('#ferma').classList.toggle('nasc', !st.autoAvanti);
+  const lista = st.ospiti.join('|');
+  if (lista !== ospitiFatti) {
+    ospitiFatti = lista; const box = $('#ospiti'); box.textContent = '';
+    st.ospiti.forEach((nome, j) => {
+      const d = document.createElement('div'); d.className = 'osp';
+      d.innerHTML = `<button data-j="${j}" data-n="1" title="Vota a sinistra">◀</button><span></span><button data-j="${j}" data-n="2" title="Vota a destra">▶</button>`;
+      d.querySelector('span').textContent = nome; box.appendChild(d);
+    });
+  }
+  document.querySelectorAll('#ospiti button').forEach(x => x.classList.toggle('su', (st.osp || {})[x.dataset.j] === +x.dataset.n));
+  tempo();
+}
+function tempo() {
+  if (!st || st.fase !== 'sfida') return;
+  const r = st.stato === 'aperto' ? st.resta - (Date.now() - st.ora) : st.resta;
+  $('#tsec').textContent = Math.max(0, Math.ceil(r / 1000));
+  $('#tbar').style.width = Math.min(100, Math.max(0, r / st.dur * 100)) + '%';
+  $('#tstato').textContent = st.vinto ? 'DECISO' : st.stato === 'aperto' ? (r <= 0 ? 'ULTIMI VOTI' : 'VOTO APERTO') : st.stato === 'attesa' ? (st.autoVoto ? 'SI APRE DA SOLO...' : 'VOTO DA APRIRE') : st.stato === 'pausa' ? 'IN PAUSA' : 'VOTO CHIUSO';
+}
+const nato = Date.now();
+setInterval(() => { scegli(); tempo(); $('#manca').classList.toggle('nasc', !!st || Date.now() - nato < 2500); }, 250);      // «il gioco non è aperto» compare solo dopo averlo cercato un attimo
+
+/* ------------------------------------------------------------------ comandi */
+function dueTempi(b, testo, fai) {                                 // pulsanti pericolosi: il primo clic chiede conferma
+  if (b.dataset.sicuro === '1') { b.dataset.sicuro = ''; b.textContent = b.dataset.prima; fai(); return; }
+  b.dataset.prima = b.textContent; b.dataset.sicuro = '1'; b.textContent = testo;
+  setTimeout(() => { if (b.dataset.sicuro === '1') { b.dataset.sicuro = ''; b.textContent = b.dataset.prima; } }, 3500);
+}
+let tPassa = 0, lPassa = 0;
+function passa(l) { const ora = Date.now(); if (l === lPassa && ora - tPassa < 600) return; tPassa = ora; lPassa = l; cmd('passa', l); }      // un doppio clic per sbaglio sullo stesso lato non decide e subito annulla
+$('#v1').onclick = () => passa(1); $('#v2').onclick = () => passa(2);
+$('#back').onclick = () => cmd('indietro'); $('#next').onclick = () => cmd('avanti');
+$('#spazio').onclick = () => cmd('spazio'); $('#piu').onclick = () => cmd('tempo', 15000); $('#meno').onclick = () => cmd('tempo', -15000);
+$('#chiudi').onclick = () => cmd('chiudi'); $('#ferma').onclick = () => cmd('ferma');
+$('#tab').onclick = () => cmd('tabellone'); $('#demo').onclick = () => cmd('demo'); $('#suoni').onclick = () => cmd('suoni'); $('#salva').onclick = () => cmd('salva');
+$('#riprendi').onclick = () => cmd('riprendi');
+$('#inizia').onclick = e => { if (st && st.riprendi) dueTempi(e.currentTarget, 'SICURO? DA CAPO', () => cmd('inizia')); else cmd('inizia'); };
+$('#azzera').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => cmd('azzera'));
+$('#dacapo').onclick = e => dueTempi(e.currentTarget, 'SICURO? CLICCA ANCORA', () => cmd('daCapo'));
+$('#xaiuto').onclick = () => cmd('aiuto');
+$('#ospiti').addEventListener('click', e => { const b = e.target.closest('button'); if (b) cmd('ospite', +b.dataset.j, +b.dataset.n); });
+document.querySelectorAll('[data-mano]').forEach(b => { b.onclick = () => { const [n, d] = b.dataset.mano.split(',').map(Number); cmd('mano', n, d); }; });
+$('#collega').onclick = () => cmd('canale', $('#canale').value.trim());
+$('#live').onclick = () => { const c = (st && st.live) || 'marcomarzoccatwitch'; $('#canale').value = c; cmd('canale', c); };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b) b.blur(); });      // così SPAZIO e INVIO non ripremono l'ultimo pulsante
+
+let tZero = 0;
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') { if (e.key === 'Enter') { $('#collega').click(); e.target.blur(); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, cod = e.code, inS = st && st.fase === 'sfida';
+  if (k === 'ArrowRight' || k === 'Enter') { e.preventDefault(); cmd('avanti'); }
+  else if (k === 'ArrowLeft') { e.preventDefault(); cmd('indietro'); }
+  else if (k === ' ') { e.preventDefault(); cmd('spazio'); }
+  else if (k === 'Escape') { if (st && st.aiuto) cmd('aiuto'); else if (st && st.autoAvanti) cmd('ferma'); else if (st && st.tab) cmd('tabellone'); }
+  else if (k === 'e') cmd('chiudi');
+  else if (k === 't') cmd('tempo', e.shiftKey ? -15000 : 15000);
+  else if (k === 'a') passa(1);
+  else if (k === 'l') passa(2);
+  else if (k === 'b') cmd('tabellone');
+  else if (k === 's') cmd('suoni');
+  else if (k === 'd') cmd('demo');
+  else if (/^(Digit|Numpad)[12]$/.test(cod)) { if (inS) cmd('mano', +cod.slice(-1), e.shiftKey ? -1 : 1); }
+  else if (/^Digit[3-8]$/.test(cod)) cmd('ospite', +cod.slice(-1) - 3, e.shiftKey ? 2 : 1);
+  else if (cod === 'Digit0' || cod === 'Numpad0') { if (!inS) return; if (Date.now() - tZero < 2500) { tZero = 0; cmd('azzera'); } else { tZero = Date.now(); avviso('PREMI ANCORA 0 PER AZZERARE I VOTI'); } }
+});
+disegna();
+})();
+</script>
+</body>
+</html>
